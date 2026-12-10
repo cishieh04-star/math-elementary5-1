@@ -1986,7 +1986,7 @@ const LESSON=[
  {k:'c1',name:'什麼是線對稱圖形',steps:[
   LS('蝴蝶對摺',foldFig(SH.butterfly),()=>[{t:'小朋友，看這隻蝴蝶。蝴蝶左邊的翅膀和右邊的翅膀，形狀一樣，大小也一樣。',gap:800},foldSay(SH.butterfly,SH.butterfly.ax[0],true,{pre:'我們沿著蝴蝶身體中間這條線，把蝴蝶對摺。',post:'蝴蝶右邊的翅膀翻過來，和左邊的翅膀完全疊合，一點都沒有多出來。',hold:4200,gap:1200})]),
   LS('線對稱圖形、對稱軸',foldFig(SH.heart),()=>[foldSay(SH.heart,SH.heart.ax[0],true,{pre:'再看這個愛心。沿著中間把愛心對摺。'}),keyLine('def'),{t:'所以，蝴蝶和愛心都是線對稱圖形。',gap:600},{t:'對摺的那一條摺線，叫做對稱軸。',on:r=>{showAx(r,SH.heart.ax[0],{solid:true});addTop(r,T(140,22,'對稱軸',{fs:15,col:C.ax}))}},keyLine('axis')]),
-  LS('摺一摺測試',foldFig(SH.Lsh),()=>[{t:'怎麼知道一個圖形是不是線對稱圖形？美國的老師常用「摺一摺測試」：把圖形對摺，看兩邊能不能完全疊合。',gap:800},...teachSym(SH.Lsh)]),
+  LS('摺一摺測試',foldFig(SH.Lsh),()=>[{t:'怎麼知道一個圖形是不是線對稱圖形？可以用「摺一摺測試」：把圖形對摺，看兩邊能不能完全疊合。',gap:800},...teachSym(SH.Lsh)]),
   LS('鏡子測試',(()=>{const st=cutStage(HALF.heart);return `<svg class="fd" viewBox="0 0 200 200"><g class="base">${st.piece}</g><g class="fx"></g><g class="lab"></g><g class="top"></g></svg>`})(),()=>{const st=cutStage(HALF.heart);return [{t:'還有一個方法，叫做「鏡子測試」。這裡只有半個愛心。'},{t:'把鏡子立在半個愛心的直邊上，鏡子裡會看到另一半。',gap:1600,on:r=>mirrorAnim(r,[100,6,100,194],st.piece)},{t:'鏡子裡的半個愛心，和紙上的半個愛心，合起來就是完整的愛心。鏡子站的地方，就是愛心的對稱軸。',on:(r,eq)=>eq('鏡子站的地方 → 對稱軸')}]}),
   LS('生活中的線對稱',gallery([[letterShape('A'),1],[letterShape('H'),1],[letterShape('T'),1],[SH.warn,1],[letterShape('N'),0],[letterShape('S'),0],[SH.para,0],[SH.noEntry,1]]),()=>[{t:'生活中有很多線對稱圖形。',gap:600},{t:'英文字母A、H、T，注意標誌，禁止進入標誌，都是線對稱圖形。',on:r=>$$('.gi.y',r).forEach((e,i)=>later(()=>e.classList.add('on'),i*350))},{t:'英文字母N、S，還有平行四邊形，怎麼摺都不能完全疊合，不是線對稱圖形。',on:r=>$$('.gi.n',r).forEach((e,i)=>later(()=>e.classList.add('on'),i*350))},'下課後，找一找教室裡還有哪些線對稱圖形！'])]},
  {k:'c2',name:'對稱軸有幾條',steps:[
@@ -2006,7 +2006,7 @@ const LESSON=[
     return LS('方格紙：一排一排數',gridSVG({w:8,h:6,ax,given}),()=>[{t:'虛線是對稱軸，要畫出另一半。方法是：數一數每一格離對稱軸幾格。',gap:600},...teachGrid(G),keyLine('perp')],'虛線是對稱軸，畫出另一半。')})(),
   (()=>{const D={w:8,h:6,ax:{v:4},P:{A:[4,0],B:[1,2],C:[3,5],D:[4,5],E:[5,5],F:[7,2]},half:['A','B','C','D'],full:['A','B','C','D','E','F'],ask:[['B','F'],['C','E']]};
     const fig=()=>{const t=document.createElement('div');t.innerHTML=dotSVG({w:8,h:6,ax:D.ax});const s=t.firstChild;dPath(s,D.half.map(n=>D.P[n]),C.st,false);D.half.forEach(n=>dMark(s,D.P[n][0],D.P[n][1],n,'#1864ab'));return t.innerHTML};
-    return LS('點點方格紙：先找對稱點',fig,()=>[{t:'這次是用直線畫的圖形。美國的老師教「點對點」：先找對稱點，再連起來。',gap:600},...teachDot(D),keyLine('draw')],'虛線是對稱軸，畫出另一半。')})(),
+    return LS('點點方格紙：先找對稱點',fig,()=>[{t:'這次是用直線畫的圖形。可以用「點對點」：先找對稱點，再連起來。',gap:600},...teachDot(D),keyLine('draw')],'虛線是對稱軸，畫出另一半。')})(),
   (()=>{const ax={h:3},given=new Set(['1,2','2,2','3,2','4,2','5,2','3,1','2,1','3,0']);const G={w:7,h:6,ax,given,target:new Set([...given,...mirSet(given,ax)])};
     return LS('上下對稱',gridSVG({w:7,h:6,ax,given}),()=>[{t:'對稱軸也可以是橫的。這時候，上面和下面要一樣。',gap:600},...teachGrid(G)],'橫的虛線是對稱軸，畫出另一半。')})()]},
  {k:'c5',name:'摺紙剪紙',steps:[
@@ -2308,6 +2308,23 @@ function init(){
 }
 init();
 </script>
+<style id="probTop">
+/* 題目框不蓋住圖：題目在上，圖在下 */
+.les .les-stage:has(>.lprob){flex-direction:column;justify-content:flex-start;align-items:stretch;padding:2% 3%;gap:2%}
+.les .les-stage>.lprob{position:relative!important;top:auto!important;left:auto!important;right:auto!important;flex:none;font-size:calc(var(--u)*.95)}
+.les .les-stage:has(>.lprob)>svg,.les .les-stage:has(>.lprob)>.stk2,.les .les-stage:has(>.lprob)>div:not(.lprob){position:relative!important;top:auto!important;left:auto!important;width:100%!important;height:auto!important;flex:1 1 0!important;min-height:0!important;transform:none!important}
+.les .les-stage:has(>.lprob)>.swap svg{max-height:100%}
+</style>
+<style id="lesWide">
+/* 2026-12：電腦寬螢幕時，算式移到右邊，讓左邊的圖有空間放大 */
+@media (min-aspect-ratio:13/10){
+ .les>.les-stage{grid-row:2/5!important}
+ .les>.les-eq{grid-column:2!important;grid-row:3!important;align-self:center;max-height:calc(var(--u)*10)!important}
+}
+@media (max-aspect-ratio:13/10){.les-eq.eqlog{max-height:calc(var(--u)*4.6)!important}}
+/* 算式記錄：最上面被捲掉一半的那行淡出，不會只露出半個數字 */
+.les-eq.eqlog{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 1.4em);mask-image:linear-gradient(to bottom,transparent 0,#000 1.4em)}
+</style>
 <!-- ===== 2026-12 名師教室：Google 錄好的語音（audio-math）＋首頁名師教室大按鈕 ===== -->
 <style id="gvMathCss">
 #home .mstBig{display:flex;justify-content:center;margin:calc(var(--u,10px)*.35) auto calc(var(--u,10px)*.15);width:100%;flex:0 0 auto}
