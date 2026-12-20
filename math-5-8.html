@@ -904,6 +904,14 @@ svg.cf .dim{opacity:.25}
 #vfChrome .vfc-t{flex:1;line-height:1.4}#vfChrome .btn{min-height:2.4em;white-space:nowrap}
 #vfChrome .vfc-x{position:absolute;right:.4em;top:.3em;border:0;background:none;font-size:1.3em;color:#868e96}
 
+.kqw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.3);width:100%;height:100%;min-height:0}
+.kq39{display:flex;flex-direction:column;gap:.15em;font-size:calc(var(--u)*.74);font-weight:900;flex:none;max-width:96%}
+.kq39 div{background:#fff4e6;border:2px solid #f08c00;border-radius:.6em;padding:.05em .6em;opacity:.18;transition:opacity .4s}
+.kq39 div.on{opacity:1}.kq39 div:last-child{background:#ebfbee;border-color:#2b8a3e;color:#2b8a3e}
+.kqf{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}.kqf svg{max-width:100%;max-height:100%}
+.k1f>svg{min-width:0;height:100%}.k1f>svg:first-child{flex:2 1 0}.lprob .kev{background:#d3f9d8;border-bottom:4px solid #2b8a3e;border-radius:.2em;display:inline-block}.lprob .fr.kev{outline:3px solid #2b8a3e;border-radius:.2em;background:#d3f9d8}.evb{display:flex;flex-direction:column;gap:.22em;width:100%;max-width:36em;max-height:100%;font-weight:900;font-size:calc(var(--u)*.72);margin:auto}.kqw:has(.evb) .kq39{display:none}.kqf:has(.evb){overflow-y:auto;align-items:flex-start}@media (max-width:700px){.evb{font-size:calc(var(--u)*1.0)}}.evh{color:#5f3dc4;font-size:1.15em;text-align:center}.evr{background:#fff;border:2px dashed #ced4da;border-radius:.5em;padding:.18em .6em;line-height:1.25;color:#adb5bd;transition:all .4s}.evr.on{border-style:solid;border-color:#f08c00;color:#1d2b3a;background:#fff9db}.evt.on{border-color:#e03131;background:#ffe3e3}.evs.on{border-color:#2b8a3e;background:#ebfbee}.lprob .kqs{background:#fff3bf;border-bottom:4px solid #f08c00;border-radius:.2em;transition:background .4s}.lprob .kwq{outline:3px solid #e03131;outline-offset:1px;border-radius:.25em;background:#ffe3e3;color:#c92a2a}.lprob .ku1{color:#1c7ed6;text-decoration:underline 3px}.lprob .ku2{color:#e8590c;text-decoration:underline 3px}.k1f>svg.bars,.k1f>svg.cake{flex:3 1 0}.k1f>svg.fr1{flex:1 1 0}
+@media (min-width:700px) and (min-aspect-ratio:4/3){.kqw{flex-direction:row;gap:calc(var(--u)*.6)}.kq39{max-width:40%;font-size:calc(var(--u)*.8)}.kqf{height:100%;width:auto;flex:1 1 0;min-width:0}.kqf svg{width:100%;height:100%}}
+@media (min-width:700px){.tkg{grid-template-columns:repeat(5,minmax(0,1fr))}.tkc{padding:.12em .1em}}@media (min-width:1000px){.tkg{grid-template-columns:repeat(7,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -937,7 +945,7 @@ svg.cf .dim{opacity:.25}
 
  <section class="scr" id="class">
   <div class="bar"><button class="btn" id="clsHome">回首頁</button><span class="sp"></span><button class="btn vbtn"></button></div>
-  <div class="seg" id="clsTabs" style="margin-top:calc(var(--u)*.5)"><button class="btn sel">完整課程</button><button class="btn">取多補少</button><button class="btn">分配律</button><button class="btn">關鍵字</button></div>
+  <div class="seg" id="clsTabs" style="margin-top:calc(var(--u)*.5)"><button class="btn sel">完整課程</button><button class="btn">取多補少</button><button class="btn">分配律</button><button class="btn">看懂題目</button><button class="btn">關鍵字</button></div>
   <div class="stage" id="clsStage" style="margin-top:calc(var(--u)*.4)"></div>
  </section>
 
@@ -3057,6 +3065,448 @@ function init(){
   window.__M56={S,go,startFloor,startBoss,startDaily,startGroup,GCFG,QM,LV,buildQs,buildBoss,CLK,RUN:()=>RUN,openClass,openSettings};
   go('cover');
 }
+/* ===== 2026-12 看懂題目 5-8 START ===== */
+/* ===== 2026-12 看懂題目（6-9）：小偵探，題目都來自課本、習作、考卷 ===== */
+function lfx(){tap8()}
+{const _sp9=spoken;spoken=function(s){s=String(s).replace(/是（　　）形/g,'是什麼形').replace(/（　　）倍/g,'幾倍').replace(/（　　）/g,'多少').replace(/（　）/g,'').replace(/（對的打○，錯的打✗）/g,'。對的打圈，錯的打叉。').replace(/\((\d)\)/g,'，第$1小題，').replace(/第([①②③④])個/g,(m,c)=>'第'+'一二三四'['①②③④'.indexOf(c)]+'個').replace(/選([①②③④])/g,(m,c)=>'選'+'一二三四'['①②③④'.indexOf(c)]).replace(/①/g,'，選項一，').replace(/②/g,'，選項二，').replace(/③/g,'，選項三，').replace(/④/g,'，選項四，').replace(/○/g,'圈').replace(/✗/g,'叉').replace(/(\d+(?:\.\d+)?)％/g,'百分之$1').replace(/(\d)cm/g,'$1公分').replace(/≈/g,'大約').replace(/(^|[^\d.])2張/g,'$1兩張');return _sp9(s).replace(/邊長度/g,'邊長').replace(/周長度/g,'周長')}}
+const kqHTML=rows=>`<div class="kq39">${rows.map((t,i)=>`<div data-i="${i}">${tokH(t)}</div>`).join('')}</div>`;
+const kqOn=(r,i)=>{const e=r&&r.querySelector(`.kq39 div[data-i="${i}"]`);if(e){e.classList.add('on');lfx()}};
+const kqStage=(rows,fig)=>`<div class="kqw">${kqHTML(rows)}<div class="kqf">${fig}</div></div>`;
+const kqSwap=(r,fig)=>{const f=r&&r.querySelector('.kqf');if(f)f.innerHTML=fig};
+function kwMark(root,word,cls){if(!root||!word)return null;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,first=null;const hits=[];
+  while((n=w.nextNode())){if(n.parentNode&&n.parentNode.closest&&(n.parentNode.closest('.fr')||n.parentNode.closest('.lpt')))continue;if(n.nodeValue.indexOf(word)>=0)hits.push(n)}
+  hits.forEach(t=>{let s=t.nodeValue,i,frag=document.createDocumentFragment(),last=0;while((i=s.indexOf(word,last))>=0){frag.appendChild(document.createTextNode(s.slice(last,i)));const sp=document.createElement('span');sp.className=cls;sp.textContent=word;frag.appendChild(sp);if(!first)first=sp;last=i+word.length;if(cls==='kqs')break}frag.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(frag,t)});return first}
+const kwP=r=>(r&&r.querySelector&&r.querySelector('.lprob'))||document.querySelector('.les-stage .lprob');
+function frMark(root,ab){if(!root)return;const[a,b]=ab.split('/');const e=[...root.querySelectorAll('.fr')].find(f=>{const i=f.querySelectorAll('i');return i.length===2&&i[0].textContent===a&&i[1].textContent===b});if(e){e.classList.add('kev');if(e.animate)e.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:800})}}
+const evBoard=d=>`<div class="evb"><div class="evh">🕵️ 小偵探證據板</div><div class="evr evt">任務：？</div>${d.ev.map((e,j)=>`<div class="evr eve" data-j="${j}">證據${j+1}：？</div>`).join('')}<div class="evr evs">破案：？</div></div>`;
+function evSet(r,sel,html){const e=r.querySelector('.evb '+sel);if(!e)return;e.innerHTML=html;e.classList.add('on');try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}if(e.animate)e.animate([{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:600});lfx()}
+const DTL=(d,ask,swap)=>{const kws=d.kw.map(x=>`「${x}」`).join('、'),n=d.ev.length,L=[
+  {t:`小偵探，我們來破案！先看最後一句問句：「${d.say||d.q+'？'}」`,gap:900,on:r=>{kwMark(kwP(r),d.q,'kqs');lfx()}},
+  {t:`任務的關鍵詞是${kws}。${d.m}`,gap:1400,on:r=>{const p=kwP(r),s=p&&(p.querySelector('.kqs')||p);d.kw.forEach((w,i)=>later(()=>{kwMark(s,w,'kwq');lfx()},i*700));evSet(r,'.evt','任務：'+d.kw.join('、')+' → '+tokH(d.m))}},
+  {t:`這個任務要找${n}個證據。小偵探，拿出放大鏡，我們一個一個找。`,gap:900}];
+  d.ev.forEach((e,j)=>{if(ask)L.push({t:`證據${j+1}在哪裡呢？`,gap:2200});
+    const said=e.u?`兩種單位「${d.u[0]}」和「${d.u[1]}」`:(e.s||e.mk);
+    L.push({t:`證據${j+1}：${e.u?'':'「'}${said}${e.u?'':'」'}。找到了！${e.m}。`,gap:1300,on:r=>{const p=kwP(r);if(e.u){kwMark(p,d.u[0],'ku1');later(()=>kwMark(p,d.u[1],'ku2'),700)}else if(e.fr)frMark(p,e.fr);else{const x=kwMark(p,e.mk,'kev');if(x&&x.animate)x.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:800})}
+      evSet(r,`.eve[data-j="${j}"]`,`證據${j+1}：${tokH(e.u?d.u[0]+' 和 '+d.u[1]:(e.s||e.mk))} → ${tokH(e.m)}`)}})});
+  L.push({t:`證據都找齊了，破案！${d.solve}。`,gap:1400,on:r=>evSet(r,'.evs','破案：'+tokH(d.solve))});
+  if(d.ch)L.push({t:d.ch+'。',gap:1500,on:r=>{const e=r.querySelector('.evb .evs');if(e){e.insertAdjacentHTML('beforeend','<br>'+tokH(d.ch));try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}lfx()}});
+  L.push({t:d.pr?'為什麼可以這樣想呢？我們先用圖，把道理看清楚。':'接著，我們用圖再看一次。',gap:900,on:r=>{if(swap)later(()=>swap(r),1500)}});return L};
+const PR={};
+const kqFirst=(o,pre)=>Object.assign({},o,{on:(r,eq)=>{pre(r);o.on&&o.on(r,eq)}});
+const KQ=(id,name,prob,rows,fig,lines,ask)=>{STEPNAME[id]=name;
+  LSTEP[id]={f:S=>{const pr=PR[id],d=Object.assign({pr:!!pr},KWD[id],DTE[id]);
+    const kl=DTL(d,ask,r=>{if(r.querySelector('.kqf .evb'))kqSwap(r,pr?pr.fig():fig())});
+    let pl=[];if(pr){pl=pr.L.slice();pl[0]=kqFirst(pl[0],r=>{if(r.querySelector('.kqf .evb'))kqSwap(r,pr.fig())});pl.push({t:'道理懂了，接著我們用圖，一步一步算。',gap:900})}
+    const ml=lines.slice();if(ml[0])ml[0]=kqFirst(ml[0],r=>{if(pr||r.querySelector('.kqf .evb'))kqSwap(r,fig())});
+    S.prob(prob);S.stage(kqStage(rows,evBoard(d)));lsRun(S,[{t:prob,gap:900},...kl,...pl,...ml],()=>S.ready())}}};
+/* 一句說明：[唸的話, 畫面算式, 圖的變動, 等多久, 亮第幾行] */
+const X=(t,e,f,g,ri)=>({t,gap:g==null?1100:g,on:(r,eq)=>{f&&f(r);e&&eq(tokH(e));if(ri!=null)kqOn(r,ri)}});
+const XS=a=>a.map(x=>X(...x));
+
+/* ===== 2026-12 看懂題目（5-8 整數四則運算）：小偵探，題目都來自課本、習作、考卷 ===== */
+var K9=window.K9||{a:'#e8590c',b:'#1c7ed6',g:'#2f9e44',r:'#e03131',p:'#c2255c',v:'#7048e8',ink:'#1d2b3a',gray:'#868e96'};
+{const _sp58=spoken;spoken=function(t){return _sp58(t).replace(/(顆|盤|組|天|人|次|瓶|包|桶|果|排)鼠/g,'$1樹')}}
+const POP=e=>{if(e&&e.animate)e.animate([{transform:'scale(1.5)',transformOrigin:'center',transformBox:'fill-box'},{transform:'scale(1)',transformOrigin:'center',transformBox:'fill-box'}],{duration:700})};
+window.ANIM_END=0;
+function animHold(ms){if(window.__fast)return;window.ANIM_END=Math.max(window.ANIM_END||0,performance.now()+ms)}
+function an9(ms,f,done){animHold(ms+200);const n=Math.max(1,Math.round(ms/33));for(let i=1;i<=n;i++)later(()=>{f(i/n);if(i===n&&done)done()},i*33)}
+const ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const q58=(r,c)=>sp8(r,c);
+
+/* ---------- 連除：一層一層分下去 ---------- */
+function dvFig(rows){const W=380;let s='',yy=14;
+  rows.forEach((R,ri)=>{const n=R.nodes.length,bw=Math.min(84,(W-10-(n-1)*30)/n),gap=(W-n*bw)/(n+1),y=yy+(R.title?20:0);yy=y+(R.sub?72:58)+(R.combo?44:0)+10;
+    if(R.title)s+=tx(8,y-6,R.title,{fs:14,col:K9.v,sw:3,a:'start'});
+    R.nodes.forEach((t,i)=>{const x=gap+i*(bw+gap);s+=`<g class="dvn" data-r="${ri}" data-i="${i}" opacity="${i?0:1}" style="transition:opacity .6s"><rect x="${f1(x)}" y="${y}" width="${f1(bw)}" height="44" rx="9" fill="${i===n-1?'#ebfbee':'#fff4e6'}" stroke="${i===n-1?K9.g:K9.a}" stroke-width="2.5"/>${tx(x+bw/2,y+28,t,{fs:t.length>6?13:16,col:K9.ink,sw:3})}${R.sub&&R.sub[i]?tx(x+bw/2,y+62,R.sub[i],{fs:12,col:K9.gray,sw:3}):''}</g>`;
+      if(i<n-1){const ax=x+bw+3,bx=x+bw+gap-3;s+=`<g class="dvo" data-r="${ri}" data-i="${i}" opacity="0" style="transition:opacity .6s"><line x1="${f1(ax)}" y1="${y+22}" x2="${f1(bx-7)}" y2="${y+22}" stroke="${K9.r}" stroke-width="3"/><path d="M${f1(bx)} ${y+22} l-10 -6 v12z" fill="${K9.r}"/>${tx((ax+bx)/2,y+14,R.ops[i],{fs:14,col:K9.r,sw:3})}</g>`}});
+    if(R.combo){const x0=gap+bw/2,x1=gap+(n-1)*(bw+gap)+bw/2,yb=y+50;s+=`<g class="dvc" data-r="${ri}" opacity="0" style="transition:opacity .7s"><path d="M${f1(x0)} ${yb} Q${f1((x0+x1)/2)} ${yb+44} ${f1(x1-6)} ${yb+4}" fill="none" stroke="${K9.v}" stroke-width="3" stroke-dasharray="6 4"/><path d="M${f1(x1)} ${yb} l-12 1 l6 10z" fill="${K9.v}"/>${tx((x0+x1)/2,yb+36,R.combo,{fs:15,col:K9.v,sw:3})}</g>`}});
+  return svg8(W,f1(yy+4),s,'dv58')}
+function dvOn(r,ri,i){const sv=q58(r,'dv58');if(!sv)return;const o=sv.querySelector(`.dvo[data-r="${ri}"][data-i="${i-1}"]`);o&&o.setAttribute('opacity',1);later(()=>{const g=sv.querySelector(`.dvn[data-r="${ri}"][data-i="${i}"]`);if(g){g.setAttribute('opacity',1);POP(g)}tap8()},600);animHold(1300)}
+function dvAll(r,ri,ms){const sv=q58(r,'dv58');if(!sv)return;const n=sv.querySelectorAll(`.dvn[data-r="${ri}"]`).length;for(let i=1;i<n;i++)later(()=>dvOn(r,ri,i),(i-1)*(ms||1300));animHold((n-1)*(ms||1300)+800)}
+function dvCombo(r,ri){const sv=q58(r,'dv58');const c=sv&&sv.querySelector(`.dvc[data-r="${ri||0}"]`);if(c){c.setAttribute('opacity',1);tap8()}}
+/* 包裝：每a個裝一包，每b包裝一盒 */
+function pkFig(n,a,b,o){o=o||{};const nb=n/(a*b),W=380,bw=Math.min(84,(W-20-(nb-1)*12)/nb),bx0=(W-(nb*bw+(nb-1)*12))/2,ph=26,y0=34;let s='';
+  for(let k=0;k<nb;k++){const x=bx0+k*(bw+12);s+=`<rect class="pkb" data-k="${k}" x="${f1(x)}" y="${y0-8}" width="${f1(bw)}" height="${b*(ph+6)+10}" rx="10" fill="none" stroke="${K9.v}" stroke-width="3" opacity="0" style="transition:opacity .5s"/>`;
+    for(let j=0;j<b;j++){const py=y0+j*(ph+6),pi=k*b+j,cw=Math.min(18,(bw-16)/a);s+=`<rect class="pkp" data-k="${pi}" x="${f1(x+6)}" y="${f1(py)}" width="${f1(bw-12)}" height="${ph}" rx="7" fill="#fff9db" stroke="${K9.a}" stroke-width="2" opacity="0" style="transition:opacity .4s"/>`;
+      for(let m=0;m<a;m++)s+=`<circle cx="${f1(x+bw/2+(m-(a-1)/2)*(cw+2))}" cy="${f1(py+ph/2)}" r="${f1(cw/2-1)}" fill="${['#ff8787','#74c0fc','#69db7c','#ffd43b'][m%4]}" stroke="#fff" stroke-width="1.5"/>`}}
+  const H=y0+b*(ph+6)+16;s+=tx(W/2,18,o.title||`${n}${o.u||'顆'}`,{fs:15,col:K9.ink,sw:3})+tx(W/2,H+20,'',{cls:'pkt',fs:16,col:K9.r,sw:3});
+  return svg8(W,H+30,s,'pk58')}
+function pkPacks(r,lab){const sv=q58(r,'pk58');if(!sv)return;const P=[...sv.querySelectorAll('.pkp')],t=sv.querySelector('.pkt');P.forEach((e,i)=>later(()=>{e.setAttribute('opacity',1);t.textContent=`${i+1}${lab||'包'}`;tap8()},i*260));animHold(P.length*260+400)}
+function pkBoxes(r,lab){const sv=q58(r,'pk58');if(!sv)return;const B=[...sv.querySelectorAll('.pkb')],t=sv.querySelector('.pkt');B.forEach((e,i)=>later(()=>{e.setAttribute('opacity',1);t.textContent=`${i+1}${lab||'盒'}`;tap8()},i*600));animHold(B.length*600+400)}
+function pkNote(r,s){const sv=q58(r,'pk58');const t=sv&&sv.querySelector('.pkt');if(t){t.textContent=s;POP(t)}}
+
+/* ---------- 連減：長條一段一段剪掉 ---------- */
+function bsFig(total,parts,o){o=o||{};const W=380,x0=14,L=352,sc=L/total,y=56,h=40;let s=tx(x0+L/2,30,o.title||`全部 ${total}`,{fs:16,col:K9.ink,sw:3})+`<rect x="${x0}" y="${y}" width="${L}" height="${h}" rx="4" fill="#e7f5ff" stroke="${K9.b}" stroke-width="2.5"/>`;
+  let xr=x0+L;const pc=['#ffa8a8','#ffc078','#ffe066','#b2f2bb'];
+  parts.forEach((p,i)=>{const w=p*sc;xr-=w;s+=`<g class="bsp" data-i="${i}" opacity="0" style="transition:opacity .6s"><rect x="${f1(xr)}" y="${y}" width="${f1(w)}" height="${h}" fill="${pc[i%4]}" stroke="${K9.r}" stroke-width="2"/>${tx(xr+w/2,y+h+20+(i%2)*18,(o.lab&&o.lab[i])||String(p),{fs:14,col:K9.r,sw:3})}</g>`});
+  const xs=xr;s+=`<g class="bsb" opacity="0" style="transition:opacity .7s"><path d="M${f1(xs)} ${y-6} v-8 h${f1(x0+L-xs)} v8" fill="none" stroke="${K9.v}" stroke-width="3"/>${tx((xs+x0+L)/2,y-18,'',{cls:'bsbt',fs:15,col:K9.v,sw:3})}</g>`;
+  s+=`<g class="bsr" opacity="0" style="transition:opacity .7s"><rect x="${x0}" y="${y}" width="${f1(xs-x0)}" height="${h}" rx="4" fill="#d3f9d8" stroke="${K9.g}" stroke-width="3"/>${tx(x0+(xs-x0)/2,y+h/2+6,'',{cls:'bsrt',fs:16,col:K9.g,sw:3})}</g>`;
+  return svg8(W,y+h+60,s,'bs58')}
+function bsCut(r,i){const sv=q58(r,'bs58');const g=sv&&sv.querySelector(`.bsp[data-i="${i}"]`);if(g){g.setAttribute('opacity',1);POP(g);tap8()}animHold(800)}
+function bsBrace(r,t){const sv=q58(r,'bs58');if(!sv)return;sv.querySelector('.bsbt').textContent=t;sv.querySelector('.bsb').setAttribute('opacity',1);tap8()}
+function bsRest(r,t){const sv=q58(r,'bs58');if(!sv)return;sv.querySelector('.bsrt').textContent=t;sv.querySelector('.bsr').setAttribute('opacity',1);tap8()}
+
+/* ---------- 分配律：長方形拆開 ---------- */
+function arFig(a,ws,o){o=o||{};const W=380,tot=ws.reduce((x,y)=>x+y,0),cells=o.cells&&a*tot<=72,L=300,x0=50,y0=40,cs=cells?Math.min(L/tot,150/a,34):0,Wt=cells?cs*tot:L,Hh=cells?cs*a:110;
+  let s='',x=x0;const wpx=ws.map(w=>cells?w*cs:Math.max(36,w/tot*Wt));const k=Wt/wpx.reduce((p,q)=>p+q,0);
+  ws.forEach((w,i)=>{const pw=wpx[i]*k,cut=o.cut&&i===ws.length-1;
+    s+=`<g class="arp" data-i="${i}" style="transition:transform 1s"><rect x="${f1(x)}" y="${y0}" width="${f1(pw)}" height="${f1(Hh)}" fill="${cut?'#fff':['#d0ebff','#ffe3e3','#d3f9d8'][i%3]}" stroke="${[K9.b,K9.r,K9.g][i%3]}" stroke-width="2.5"/>`;
+    if(cells)for(let m=0;m<a;m++)for(let j=0;j<w;j++)s+=`<rect x="${f1(x+j*cs)}" y="${f1(y0+m*cs)}" width="${f1(cs)}" height="${f1(cs)}" fill="none" stroke="#adb5bd" stroke-width=".8"/>`;
+    s+=tx(x+pw/2,y0-10,(o.wl&&o.wl[i])||String(w),{fs:15,col:[K9.b,K9.r,K9.g][i%3],sw:3})+tx(x+pw/2,pw<90?y0+Hh+18:y0+Hh/2+6,'',{cls:'art',data:` data-i="${i}"`,fs:pw<90?12.5:14,col:pw<90?[K9.b,K9.r,K9.g][i%3]:K9.ink,sw:3,a:pw<90?'end':'middle'});
+    if(cut)s+=`<g class="arc" opacity="0" style="transition:opacity .6s"><rect x="${f1(x)}" y="${y0}" width="${f1(pw)}" height="${f1(Hh)}" fill="#ffc9c9" stroke="${K9.r}" stroke-width="2.5" stroke-dasharray="5 3"/>${tx(x+pw/2,y0+Hh+20,'剪掉',{fs:13,col:K9.r,sw:3})}</g>`;
+    s+='</g>';x+=pw});
+  s+=tx(x0-10,y0+Hh/2+5,o.al||String(a),{fs:15,col:K9.v,sw:3,a:'end'})+tx(x0+Wt/2,y0+Hh+(o.cut?40:40),'',{cls:'arall',fs:15,col:K9.v,sw:3});
+  return svg8(W,f1(y0+Hh+52),s,'ar58')}
+function arTxt(r,i,t){const sv=q58(r,'ar58');const e=sv&&sv.querySelector(`.art[data-i="${i}"]`);if(e){e.textContent=t;POP(e);tap8()}}
+function arAll(r,t){const sv=q58(r,'ar58');const e=sv&&sv.querySelector('.arall');if(e){e.textContent=t;POP(e);tap8()}}
+function arSplit(r){const sv=q58(r,'ar58');if(!sv)return;sv.querySelectorAll('.arp').forEach((g,i)=>g.style.transform=`translateX(${i*12-6}px)`);tap8();animHold(1100)}
+function arCut(r){const sv=q58(r,'ar58');const c=sv&&sv.querySelector('.arc');if(c){c.setAttribute('opacity',1);tap8()}}
+
+/* ---------- 平均：長條取多補少 ---------- */
+function lvFig(vals,names,o){o=o||{};const W=380,n=vals.length,base=210,top=56,mx=Math.max(...vals.filter(v=>v!=null),o.max||0),sc=(base-top)/mx,bw=Math.min(64,(W-40)/n-14),gap=(W-30-n*bw)/(n+1);let s='';
+  s+=`<line x1="20" y1="${base}" x2="${W-6}" y2="${base}" stroke="${K9.ink}" stroke-width="2"/>`;
+  vals.forEach((v,i)=>{const x=24+gap+i*(bw+gap),h=(v==null?0:v)*sc;
+    s+=`<rect class="lvb" data-i="${i}" x="${f1(x)}" y="${f1(base-h)}" width="${f1(bw)}" height="${f1(h)}" fill="${['#74c0fc','#ffa8a8','#8ce99a','#ffd43b','#b197fc'][i%5]}" stroke="${K9.ink}" stroke-width="1.5"/>`;
+    s+=tx(x+bw/2,base-h-8,v==null?'？':String(v),{cls:'lvv',data:` data-i="${i}"`,fs:15,col:K9.ink,sw:3})+tx(x+bw/2,base+20,names[i],{fs:14,col:K9.ink,sw:3});
+    s+=tx(x+bw/2,base+40,'',{cls:'lvt',data:` data-i="${i}"`,fs:13,col:K9.r,sw:3})});
+  s+=`<g class="lva" opacity="0" style="transition:opacity .6s"><line class="lval" x1="20" x2="${W-6}" y1="0" y2="0" stroke="${K9.v}" stroke-width="2.5" stroke-dasharray="7 4"/>${tx(W-8,0,'',{cls:'lvat',fs:14,col:K9.v,sw:3,a:'end'})}</g>`+tx(W/2,18,o.title||'',{cls:'lvh',fs:15,col:K9.ink,sw:3});
+  return svg8(W,262,s,'lv58',` data-sc="${f1(sc)}" data-base="${base}" data-v="${vals.map(v=>v==null?0:v).join(',')}"`)}
+function lvAvg(r,a,lab){const sv=q58(r,'lv58');if(!sv)return;const y=+sv.dataset.base-a*+sv.dataset.sc;sv.querySelector('.lval').setAttribute('y1',f1(y));sv.querySelector('.lval').setAttribute('y2',f1(y));const t=sv.querySelector('.lvat');t.setAttribute('y',f1(y-6));t.textContent=lab||('平均 '+a);sv.querySelector('.lva').setAttribute('opacity',1);tap8()}
+function lvTo(r,i,v,ms,cb){const sv=q58(r,'lv58');if(!sv)return;const b=sv.querySelector(`.lvb[data-i="${i}"]`),t=sv.querySelector(`.lvv[data-i="${i}"]`),sc=+sv.dataset.sc,base=+sv.dataset.base,V=sv.dataset.v.split(',').map(Number),v0=V[i];V[i]=v;sv.dataset.v=V.join(',');
+  an9(ms||1800,k=>{const x=v0+(v-v0)*ez(k),h=x*sc;b.setAttribute('y',f1(base-h));b.setAttribute('height',f1(h));t.setAttribute('y',f1(base-h-8));t.textContent=String(Math.round(x))},()=>{tap8();cb&&cb()})}
+function lvLevel(r,a,ms){const sv=q58(r,'lv58');if(!sv)return;sv.dataset.v.split(',').forEach((v,i)=>lvTo(r,i,a,ms||2400))}
+function lvNote(r,i,s){const sv=q58(r,'lv58');const e=sv&&sv.querySelector(`.lvt[data-i="${i}"]`);if(e){e.textContent=s;POP(e);tap8()}}
+function lvHead(r,s){const sv=q58(r,'lv58');const e=sv&&sv.querySelector('.lvh');if(e){e.textContent=s;POP(e)}}
+/* 加權平均：幾天×每天，再攤平 */
+function wvFig(parts,o){o=o||{};const W=380,tot=parts.reduce((a,p)=>a+p.w,0),x0=34,L=330,base=200,mx=Math.max(...parts.map(p=>p.h)),sc=140/mx;let s=`<line x1="${x0-4}" y1="${base}" x2="${x0+L+4}" y2="${base}" stroke="${K9.ink}" stroke-width="2"/>`,x=x0;
+  parts.forEach((p,i)=>{const w=p.w/tot*L,h=p.h*sc;s+=`<rect class="wvr" data-i="${i}" x="${f1(x)}" y="${f1(base-h)}" width="${f1(w)}" height="${f1(h)}" fill="${['#a5d8ff','#ffc9c9','#b2f2bb'][i%3]}" stroke="${[K9.b,K9.r,K9.g][i%3]}" stroke-width="2.5"/>`+tx(x+w/2,base-h-8,p.lh||String(p.h),{cls:'wvh',data:` data-i="${i}"`,fs:14,col:[K9.b,K9.r,K9.g][i%3],sw:3})+tx(x+w/2,base+20,p.lw||String(p.w),{fs:13,col:K9.ink,sw:3})+tx(x+w/2,base-h/2+5,'',{cls:'wvt',data:` data-i="${i}"`,fs:13,col:K9.ink,sw:3});x+=w});
+  s+=`<rect class="wva" x="${x0}" y="${base}" width="${L}" height="0" fill="#d0bfff" fill-opacity=".55" stroke="${K9.v}" stroke-width="2.5" stroke-dasharray="6 3" opacity="0"/>`+tx(x0+L/2,base+40,'',{cls:'wvat',fs:15,col:K9.v,sw:3})+tx(W/2,22,o.title||'',{fs:15,col:K9.ink,sw:3});
+  return svg8(W,252,s,'wv58',` data-sc="${f1(sc)}" data-base="${base}"`)}
+function wvTxt(r,i,t){const sv=q58(r,'wv58');const e=sv&&sv.querySelector(`.wvt[data-i="${i}"]`);if(e){e.textContent=t;POP(e);tap8()}}
+function wvFlat(r,a,lab){const sv=q58(r,'wv58');if(!sv)return;const e=sv.querySelector('.wva'),sc=+sv.dataset.sc,base=+sv.dataset.base;e.setAttribute('opacity',1);sv.querySelectorAll('.wvr').forEach(x=>x.setAttribute('fill-opacity',.35));
+  an9(2200,k=>{const h=a*sc*ez(k);e.setAttribute('y',f1(base-h));e.setAttribute('height',f1(h))},()=>{const t=sv.querySelector('.wvat');t.textContent=lab||('攤平：每一份 '+a);POP(t);tap8()})}
+
+/* ---------- 原理動畫 ---------- */
+const PDIV=end=>({fig:()=>pkFig(24,2,3,{title:'24顆糖果'}),L:XS([
+ ['先用小一點的數字想一想：24顆糖果，每2顆裝一包。','24÷2＝12（包）',r=>pkPacks(r),1400],
+ ['再把每3包裝成一盒。','12÷3＝4（盒）',r=>pkBoxes(r),1300],
+ ['看一盒裡面：有3包，每包2顆，所以一盒有2乘3，等於6顆。','一盒：2×3＝6（顆）',r=>pkNote(r,'一盒有 2×3＝6 顆'),1300],
+ ['所以，先除以2、再除以3，和一次除以6，答案一樣，都是4盒。','24÷2÷3＝24÷(2×3)＝24÷6＝4',r=>pkNote(r,'24÷2÷3＝24÷6＝4（盒）'),1500],
+ [end||'連續除以兩個數，等於除以這兩個數的乘積。',null,null,1500]])});
+const PSUB=end=>({fig:()=>bsFig(10,[2,3],{title:'一條10公分的緞帶'}),L:XS([
+ ['先用小一點的數字想一想：一條10公分的緞帶，先剪掉2公分。','10－2',r=>bsCut(r,0),1300],
+ ['再剪掉3公分。','10－2－3',r=>bsCut(r,1),1200],
+ ['剪掉的兩段合起來，是2加3，等於5公分。','2＋3＝5',r=>bsBrace(r,'剪掉 2＋3＝5'),1300],
+ ['所以，一段一段剪，和一次剪掉5公分，剩下的都一樣，是5公分。','10－2－3＝10－(2＋3)＝5',r=>bsRest(r,'剩 5'),1500],
+ [end||'連續減掉幾個數，等於減掉這幾個數的和。',null,null,1500]])});
+const PDIST=end=>({fig:()=>arFig(3,[4,2],{cells:true}),L:XS([
+ ['先用小一點的數字想一想：一個長方形，寬3格，長是4格加2格。','3×(4＋2)',null,1300],
+ ['整個長方形：3乘6，等於18格。','3×(4＋2)＝3×6＝18',r=>arAll(r,'3×(4＋2)＝18'),1300],
+ ['把長方形拆成兩塊：藍色是3乘4，等於12格；紅色是3乘2，等於6格。','3×4＝12　3×2＝6',r=>{arSplit(r);later(()=>{arTxt(r,0,'3×4＝12');arTxt(r,1,'3×2＝6')},1100)},1500],
+ ['兩塊合起來，12加6，也是18格。','3×(4＋2)＝3×4＋3×2',null,1400],
+ [end||'這就是分配律：乘以兩個數的和，等於分別相乘，再相加。',null,null,1500]])});
+const PAVG=end=>({fig:()=>lvFig([20,25,30],['甲','乙','丙'],{title:'三個盤子的糖果'}),L:XS([
+ ['先看課本的例子：甲、乙、丙三個盤子，分別有20、25、30顆糖果。','20、25、30',null,1300],
+ ['取多補少：丙比較多，拿5顆給甲。','丙 → 甲：5顆',r=>{lvTo(r,2,25,1800);lvTo(r,0,25,1800);lvNote(r,0,'＋5');later(()=>lvNote(r,2,'－5'),300)},1500],
+ ['現在每盤都是25顆，一樣多，25就是平均。','平均 25 顆',r=>lvAvg(r,25),1300],
+ ['也可以先算總和，再除以盤數：20加25加30等於75，75除以3等於25，答案一樣。','(20＋25＋30)÷3＝75÷3＝25',null,1500],
+ [end||'平均，就是把多的補給少的，最後每一份一樣多。平均等於總和除以個數。',null,null,1500]])});
+const PWAVG=end=>({fig:()=>wvFig([{w:2,h:3,lw:'2天',lh:'每天3組'},{w:1,h:6,lw:'1天',lh:'每天6組'}],{title:'先用小一點的數字想一想'}),L:XS([
+ ['先用小一點的數字想一想：前2天每天3組，後1天每天6組。','前2天：每天3組　後1天：每天6組',null,1300],
+ ['藍色長方形是2乘3，等於6組；紅色長方形是1乘6，等於6組。一共12組。','2×3＋1×6＝12（組）',r=>{wvTxt(r,0,'2×3＝6');later(()=>wvTxt(r,1,'1×6＝6'),800)},1500],
+ ['把12組攤平到3天：12除以3，每天4組。','12÷(2＋1)＝4（組）',r=>wvFlat(r,4,'攤平：每天4組'),1600],
+ [end||'不能直接把3和6加起來除以2，因為兩邊的天數不一樣。要先算總數，再除以全部的天數。',null,null,1600]])});
+
+/* ---------- 25題：問句與證據 ---------- */
+const KWD={
+ k01:{q:'每一組有幾人',say:'每一組有幾人？',kw:['每一組','幾人'],m:'要算一組有幾個人，答案寫「人」'},
+ k02:{q:'答案會相同',say:'答案會相同嗎？',kw:['答案會相同'],m:'要比較兩個算式的答案，一樣就打圈，不一樣就打叉'},
+ k03:{q:'請問可以裝多少桶',say:'請問可以裝多少桶？',kw:['多少桶'],m:'要算可以裝幾桶，再找出正確的算式'},
+ k04:{q:'的答案是多少',say:'答案是多少？',kw:['答案是多少'],m:'要算出算式的答案，再對照選項'},
+ k05:{q:'955－186－114－250＝？',say:'955減186減114減250，等於多少？',kw:['－186－114－250'],m:'連續減掉三個數，要找好算的方法'},
+ k06:{q:'□裡的數是多少',say:'方框裡的數是多少？',kw:['□'],m:'要找出方框代表的數'},
+ k07:{q:'可以用算式「500－(60＋50)×3」算出正確的答案',say:'可以用這個算式算出正確的答案嗎？',kw:['算出正確的答案'],m:'要檢查算式是不是和題目的意思一樣'},
+ k08:{q:'可以用算式1800＋600÷8×3算出正確答案',say:'可以用這個算式算出正確答案嗎？',kw:['算出正確答案'],m:'要檢查算式的計算順序，是不是和題目的意思一樣'},
+ k09:{q:'300＋(40－5×6)÷2＝？',say:'300加括號40減5乘6，再除以2，等於多少？',kw:['(40－5×6)'],m:'要照正確的計算順序算出答案'},
+ k10:{q:'是拿了多少公升',say:'是拿了多少公升？',kw:['多少公升'],m:'要算拿走的檸檬綠茶有幾公升'},
+ k11:{q:'每瓶豆漿單價相差多少元',say:'兩種包裝的每瓶豆漿單價相差多少元？',kw:['每瓶','相差多少元'],m:'要先算出兩種包裝一瓶各多少元，再相減'},
+ k12:{q:'每位學生可以分到幾片',say:'每位學生可以分到幾片？',kw:['每位學生','幾片'],m:'要算重新分配後，一人分到幾片'},
+ k13:{q:'85×(6000＋60)＝？',say:'85乘括號6000加60，等於多少？',kw:['85×(6000＋60)'],m:'要用好算的方法算出答案'},
+ k14:{q:'37×113＋23×113＝？',say:'37乘113加23乘113，等於哪一個？',kw:['×113＋','×113'],m:'要找出可以整理成的算式'},
+ k15:{q:'可以寫成「150×10－2」',say:'可以寫成150乘10減2嗎？',kw:['可以寫成'],m:'要檢查兩個算式是不是一樣'},
+ k16:{q:'可以比較快算出答案',say:'哪一個可以比較快算出答案？',kw:['比較快算出答案'],m:'要找出把97拆開後，最好算的寫法'},
+ k17:{q:'一箱豆干比一箱海苔貴多少元',say:'一箱豆干比一箱海苔貴多少元？',kw:['一箱','貴多少元'],m:'要算兩箱的價錢相差多少元'},
+ k18:{q:'可以用算式39×99＋39算出正確答案',say:'可以用這個算式算出正確答案嗎？',kw:['39×99＋39'],m:'要檢查算式是不是和題目的意思一樣'},
+ k19:{q:'這四次考試的平均分數是幾分',say:'這四次考試的平均分數是幾分？',kw:['平均分數'],m:'要算四次成績的平均，答案寫「分」'},
+ k20:{q:'平均一天幫幾組客人拍全家福',say:'平均一天幫幾組客人拍全家福？',kw:['平均一天','幾組'],m:'要算一個月平均每天拍幾組'},
+ k21:{q:'他的社會考了幾分',say:'他的社會考了幾分？',kw:['社會','幾分'],m:'要算出不知道的社會分數'},
+ k22:{q:'則男生的平均分數是幾分',say:'男生的平均分數是幾分？',kw:['男生的平均分數'],m:'要算男生的平均分數，答案寫「分」'},
+ k23:{q:'平均一罐有幾顆彈珠？如果要讓每罐彈珠的數量相同，要從哪一罐拿幾顆到哪一罐',say:'平均一罐有幾顆？要從哪一罐拿幾顆到哪一罐？',kw:['平均一罐','拿幾顆到哪一罐'],m:'要先算平均，再取多補少'},
+ k24:{q:'三人平均分攤費用，誰要給誰幾元',say:'三人平均分攤費用，誰要給誰幾元？',kw:['平均分攤','誰要給誰幾元'],m:'要先算一人該付多少，再看誰付多了、誰付少了'},
+ k25:{q:'第五次最少要考幾分',say:'第五次最少要考幾分，平均才能達到90分？',kw:['第五次','最少要考幾分'],m:'要算第五次至少要考幾分'}};
+const DTE={
+ k01:{ev:[{mk:'480人',m:'全部有480人'},{mk:'平分成5梯次',m:'先除以5'},{mk:'再平分成8隊',m:'再除以8'},{mk:'再平分成2組',m:'再除以2'}],solve:'480÷5÷8÷2＝480÷(5×8×2)＝480÷80＝6，每一組有6人'},
+ k02:{ev:[{mk:'128÷8÷4',m:'先除以8，再除以4，等於除以8×4＝32'},{mk:'128÷(8÷4)',m:'括號先算，8÷4＝2，只除以2'}],solve:'128÷8÷4＝4，128÷(8÷4)＝64，答案不同，要打叉'},
+ k03:{ev:[{mk:'2500顆',m:'全部有2500顆軟糖'},{mk:'每5顆裝成1包',m:'1包有5顆'},{mk:'每25包裝成1桶',m:'1桶有25包，就是5×25顆'}],solve:'2500÷5÷25＝2500÷(5×25)＝20桶',ch:'對照選項，2500÷(5×25)是第④個，答案選④'},
+ k04:{ev:[{mk:'÷8÷125',m:'連續除以8和125，等於除以8×125＝1000'}],solve:'8654000÷(8×125)＝8654000÷1000＝8654',ch:'對照選項，8654是第①個，答案選①'},
+ k05:{ev:[{mk:'－186－114－250',m:'連續減掉186、114、250，等於減掉它們的和'},{mk:'186',s:'186和114',m:'186＋114＝300，湊成整百'}],solve:'955－(186＋114＋250)＝955－550＝405'},
+ k06:{ev:[{mk:'875－49－175－151',m:'連續減掉49、175、151'},{mk:'875－□',m:'方框就是減掉的三個數的和'}],solve:'□＝49＋175＋151＝375',ch:'對照選項，375是第④個，答案選④'},
+ k07:{ev:[{mk:'帶500元',m:'媽媽有500元'},{mk:'蛋餅60元',s:'一份蛋餅60元，一份蘿蔔糕50元',m:'蛋餅加蘿蔔糕，一組是60＋50元'},{mk:'各買3份',m:'買了3組'}],solve:'找回500－(60＋50)×3＝170元，算式正確，要打圈'},
+ k08:{ev:[{mk:'1800毫升的綠茶和600毫升的牛奶',m:'先混合：1800＋600'},{mk:'平分裝成8杯',m:'混合好以後，再除以8'},{mk:'喝了3杯',m:'再乘以3'}],solve:'要先加起來，正確的算式是(1800＋600)÷8×3＝900毫升；題目的算式少了括號，要打叉'},
+ k09:{ev:[{mk:'(40－5×6)',m:'括號先算；括號裡面，先乘後減'},{mk:'÷2',m:'再除以2'},{mk:'300＋',m:'最後才加300'}],solve:'300＋(40－30)÷2＝300＋10÷2＝300＋5＝305',ch:'對照選項，305是第②個，答案選②'},
+ k10:{ev:[{mk:'3公升的檸檬汁和29公升的綠茶',m:'先混合：3＋29＝32公升'},{mk:'平分裝成16瓶',m:'一瓶是32÷16公升'},{mk:'妹妹拿了4瓶',m:'再乘以4'}],solve:'(3＋29)÷16×4＝32÷16×4＝8公升'},
+ k11:{ev:[{mk:'5瓶裝特價125元',m:'一瓶125÷5＝25元'},{mk:'8瓶裝特價176元',m:'一瓶176÷8＝22元'}],solve:'125÷5－176÷8＝25－22＝3元'},
+ k12:{ev:[{mk:'平分給6位學生',m:'原來分給6人'},{mk:'每人剛好分到12片',m:'一共有6×12片'},{mk:'多增加2位學生',m:'變成6＋2＝8人'}],solve:'6×12÷(6＋2)＝72÷8＝9片'},
+ k13:{ev:[{mk:'85×(6000＋60)',m:'乘以兩個數的和，可以用分配律'}],solve:'85×6000＋85×60＝510000＋5100＝515100'},
+ k14:{ev:[{mk:'37×113',m:'37個113'},{mk:'23×113',m:'23個113'}],solve:'37個113加23個113，是(37＋23)個113，就是(37＋23)×113',ch:'對照選項，(37＋23)×113是第②個，答案選②'},
+ k15:{ev:[{mk:'150×(10－2)',m:'是8個150'},{mk:'150×10－2',m:'是10個150，再減2'}],solve:'150×(10－2)＝150×10－150×2，要減掉2個150，不是減2，要打叉'},
+ k16:{ev:[{mk:'97×225',m:'97很接近100'},{mk:'③100－3',m:'97＝100－3，乘起來最好算'}],solve:'97×225＝(100－3)×225＝22500－675＝21825',ch:'答案選③'},
+ k17:{ev:[{mk:'一包豆干賣139元',m:'豆干一包139元'},{mk:'一包海苔賣109元',m:'海苔一包109元'},{mk:'都有24包',m:'一箱都是24包'}],solve:'139×24－109×24＝(139－109)×24＝30×24＝720元'},
+ k18:{ev:[{mk:'一斤賣39元',m:'一斤39元'},{mk:'原本賣了99斤，後來又賣了1斤',m:'一共是99＋1斤'}],solve:'39×99＋39＝39×99＋39×1＝39×(99＋1)＝3900元，算式正確，要打圈'},
+ k19:{ev:[{mk:'89分、95分、94分和98分',m:'四次的成績'},{mk:'四次',m:'一共4次'}],solve:'(89＋95＋94＋98)÷4＝376÷4＝94分'},
+ k20:{ev:[{mk:'前20天每天都幫14組',m:'前20天：20×14組'},{mk:'後10天每天都幫23組',m:'後10天：10×23組'}],solve:'(14×20＋23×10)÷(20＋10)＝510÷30＝17組'},
+ k21:{ev:[{mk:'國語85分、數學92分、自然88分',m:'知道三科的分數'},{mk:'平均分數是82分',m:'四科的總分是82×4'}],solve:'82×4－(85＋92＋88)＝328－265＝63分'},
+ k22:{ev:[{mk:'甲班28人的平均分數是86分',m:'全班總分28×86'},{mk:'女生14人的平均分數是87分',m:'女生總分14×87'}],solve:'男生總分2408－1218＝1190分，男生28－14＝14人，1190÷14＝85分'},
+ k23:{ev:[{mk:'甲罐裡有34顆',s:'甲罐34顆、乙罐41顆、丙罐24顆',m:'三罐的顆數'},{mk:'3罐',m:'一共3罐'}],solve:'(34＋41＋24)÷3＝33顆；甲罐多1顆、乙罐多8顆、丙罐少9顆',ch:'從甲罐拿1顆到丙罐，從乙罐拿8顆到丙罐'},
+ k24:{ev:[{mk:'花了345元',s:'安安345元、婷婷225元、小傑147元',m:'三個人各付的錢'},{mk:'三人平均分攤',m:'總共的錢除以3'}],solve:'(345＋225＋147)÷3＝239元；安安多付了106元，婷婷少付14元，小傑少付92元',ch:'婷婷給安安14元，小傑給安安92元'},
+ k25:{ev:[{mk:'83分、95分、88分和91分',m:'前四次的成績'},{mk:'平均才能達到90分',m:'五次的總分至少要90×5'}],solve:'90×5－(83＋95＋88＋91)＝450－357＝93分'}};
+
+/* ---------- 25題 ---------- */
+const P=KQ;
+PR.k01=PDIV('所以，480人分成5梯次、8隊、2組，就是一次除以5乘8乘2。');
+P('k01','1 一層一層平分','夏令營有480人報名，先平分成5梯次，每梯次再平分成8隊，每隊再平分成2組，每一組有幾人？',
+ ['480÷5＝96（人）','96÷8＝12（人）','12÷2＝6（人）','也可以：480÷(5×8×2)＝480÷80＝6','答案：6人'],
+ ()=>dvFig([{nodes:['480人','96人','12人','6人'],ops:['÷5','÷8','÷2'],sub:['全部','一梯次','一隊','一組'],combo:'一次除以 5×8×2＝80'}]),XS([
+ ['全部有480人。先平分成5梯次，一梯次有480除以5，等於96人。','480÷5＝96（人）',r=>dvOn(r,0,1),1300,0],
+ ['每梯次再平分成8隊，一隊有96除以8，等於12人。','96÷8＝12（人）',r=>dvOn(r,0,2),1300,1],
+ ['每隊再平分成2組，一組有12除以2，等於6人。','12÷2＝6（人）',r=>dvOn(r,0,3),1300,2],
+ ['也可以一次算：5乘8乘2等於80，全部分成80組，480除以80，等於6人。','480÷(5×8×2)＝480÷80＝6',r=>dvCombo(r,0),1500,3],
+ ['所以，每一組有6人。',null,null,1500,4]]),1);
+PR.k02=PDIV('所以，128除以8再除以4，等於除以8乘4，不是除以8除以4。');
+P('k02','2 除以的順序和括號','（　）128÷8÷4和128÷(8÷4)答案會相同。（對的打○，錯的打✗）',
+ ['128÷8÷4＝16÷4＝4','128÷(8÷4)＝128÷2＝64','4 和 64 不一樣','答案：✗'],
+ ()=>dvFig([{title:'128÷8÷4',nodes:['128','16','4'],ops:['÷8','÷4'],combo:'＝128÷(8×4)＝128÷32'},{title:'128÷(8÷4)',nodes:['128','64'],ops:['÷2']}]),XS([
+ ['先算左邊：128除以8，等於16；16再除以4，等於4。','128÷8÷4＝16÷4＝4',r=>dvAll(r,0),1400,0],
+ ['連續除以8和4，就是除以8乘4，等於32。','＝128÷(8×4)＝128÷32＝4',r=>dvCombo(r,0),1300],
+ ['再算右邊：括號先算，8除以4，等於2。128除以2，等於64。','128÷(8÷4)＝128÷2＝64',r=>dvOn(r,1,1),1400,1],
+ ['4和64不一樣，所以答案不會相同，要打叉。','4 ≠ 64',null,1300,2],
+ ['記住：連續除以兩個數，要合起來變成「乘」，不是變成「除」。',null,null,1500,3]]),1);
+PR.k03=PDIV('所以，每5顆裝一包、每25包裝一桶，一桶就有5乘25顆。');
+P('k03','3 裝包又裝桶','（　）「工廠製作2500顆水果軟糖，每5顆裝成1包，每25包裝成1桶，請問可以裝多少桶？」下列哪個算式正確？ ①2500×(25÷5) ②2500×(5×25) ③2500÷(25÷5) ④2500÷(5×25)',
+ ['2500÷5＝500（包）','500÷25＝20（桶）','1桶：5×25＝125（顆）','2500÷(5×25)＝20','答案：④'],
+ ()=>dvFig([{nodes:['2500顆','500包','20桶'],ops:['÷5','÷25'],combo:'一桶有 5×25＝125 顆'}]),XS([
+ ['2500顆，每5顆裝成1包：2500除以5，等於500包。','2500÷5＝500（包）',r=>dvOn(r,0,1),1300,0],
+ ['每25包裝成1桶：500除以25，等於20桶。','500÷25＝20（桶）',r=>dvOn(r,0,2),1300,1],
+ ['1桶有25包，每包5顆，所以1桶有5乘25，等於125顆。','1桶：5×25＝125（顆）',r=>dvCombo(r,0),1300,2],
+ ['一次算：2500除以括號5乘25，等於20桶。','2500÷(5×25)＝2500÷125＝20',null,1300,3],
+ ['要除以，不是乘以；括號裡是5乘25。所以答案選④。',null,null,1500,4]]),1);
+PR.k04=PDIV('所以，除以8再除以125，就是除以8乘125，等於1000。');
+P('k04','4 湊成1000','（　）「8654000÷8÷125」的答案是多少？ ①8654 ②69232 ③86540 ④1081750',
+ ['8×125＝1000','8654000÷8÷125','＝8654000÷1000','＝8654','答案：①'],
+ ()=>dvFig([{nodes:['8654000','1081750','8654'],ops:['÷8','÷125'],combo:'一次除以 8×125＝1000'}]),XS([
+ ['8乘125，剛好等於1000。','8×125＝1000',null,1200,0],
+ ['連續除以8和125，就是除以8乘125，也就是除以1000。','8654000÷8÷125＝8654000÷(8×125)',r=>{dvAll(r,0,1100);later(()=>dvCombo(r,0),2400)},1500,1],
+ ['除以1000，就是把後面的3個0拿掉。','＝8654000÷1000',null,1200,2],
+ ['答案是8654，選①。','＝8654',null,1500,4]]),1);
+PR.k05=PSUB('所以，955減186、減114、減250，就是減掉186加114加250。');
+P('k05','5 連減','955－186－114－250＝？',
+ ['186＋114＝300','300＋250＝550','955－550＝405','答案：405'],
+ ()=>bsFig(955,[186,114,250],{title:'955'}),XS([
+ ['955，連續減掉186、114、250。','955－186－114－250',null,1200],
+ ['一段一段剪掉：先剪186，再剪114，再剪250。','',r=>{bsCut(r,0);later(()=>bsCut(r,1),900);later(()=>bsCut(r,2),1800)},1500],
+ ['剪掉的合起來：186加114，剛好等於300；300再加250，等於550。','186＋114＋250＝550',r=>bsBrace(r,'剪掉 186＋114＋250＝550'),1400,1],
+ ['955減550，等於405。','955－(186＋114＋250)＝955－550＝405',r=>bsRest(r,'剩 405'),1400,2],
+ ['所以答案是405。',null,null,1500,3]]),1);
+PR.k06=PSUB('所以，875減49、減175、減151，就是減掉三個數的和。');
+P('k06','6 方框裡的數','（　）「875－49－175－151＝875－□」，□裡的數是多少？ ①49 ②175 ③151 ④375',
+ ['連減＝減掉它們的和','□＝49＋175＋151','49＋151＝200','200＋175＝375','答案：④'],
+ ()=>bsFig(875,[49,175,151],{title:'875'}),XS([
+ ['875連續減掉49、175、151。','875－49－175－151',r=>{bsCut(r,0);later(()=>bsCut(r,1),900);later(()=>bsCut(r,2),1800)},1500,0],
+ ['連續減掉三個數，等於一次減掉它們的和。所以方框就是49加175加151。','□＝49＋175＋151',r=>bsBrace(r,'□＝49＋175＋151'),1400,1],
+ ['先湊整百：49加151，等於200；200加175，等於375。','49＋151＝200　200＋175＝375',null,1400,2],
+ ['方框是375，答案選④。',null,r=>bsBrace(r,'□＝375'),1500,4]]),1);
+P('k07','7 找回多少元','（　）「媽媽帶500元去早餐店，一份蛋餅60元，一份蘿蔔糕50元，媽媽各買3份，會找回多少元？」可以用算式「500－(60＋50)×3」算出正確的答案。（對的打○，錯的打✗）',
+ ['一組：60＋50＝110（元）','3組：110×3＝330（元）','找回：500－330＝170（元）','和題目算式一樣','答案：○'],
+ ()=>orderFig(['500－(60＋50)×3','500－110×3','500－330','170']),XS([
+ ['各買3份，就是蛋餅加蘿蔔糕，一組60加50，買了3組。括號先算：60加50，等於110元。','60＋50＝110（元）',r=>orderOn(r,1),1400,0],
+ ['先乘後減：110乘3，等於330元。','110×3＝330（元）',r=>orderOn(r,2),1300,1],
+ ['最後：500減330，找回170元。','500－330＝170（元）',r=>orderOn(r,3),1300,2],
+ ['這個算式的意思和題目一樣，所以要打圈。',null,null,1500,4]]),1);
+P('k08','8 括號不能少','（　）「媽媽把1800毫升的綠茶和600毫升的牛奶混合成綠奶茶後，平分裝成8杯。小安喝了3杯，他喝了多少毫升的綠奶茶？」可以用算式1800＋600÷8×3算出正確答案。（對的打○，錯的打✗）',
+ ['題目：先混合，再平分','正確：(1800＋600)÷8×3','＝2400÷8×3＝900','題目的算式：1800＋600÷8×3＝2025','答案：✗'],
+ ()=>orderFig(['(1800＋600)÷8×3','2400÷8×3','300×3','900']),XS([
+ ['題目說：綠茶和牛奶先混合，再平分裝成8杯。所以要先加，1800加600要用括號包起來。','(1800＋600)÷8×3',null,1500,0],
+ ['括號先算：1800加600，等於2400毫升。','2400÷8×3',r=>orderOn(r,1),1300,1],
+ ['再從左往右：2400除以8，等於300；300乘3，等於900毫升。','300×3＝900',r=>{orderOn(r,2);later(()=>orderOn(r,3),900)},1400,2],
+ ['題目的算式沒有括號，會先算600除以8再乘3，最後才加1800，答案變成2025，不對。所以要打叉。','1800＋600÷8×3＝1800＋225＝2025',null,1600,3],
+ ['記住：題目說「先混合」，就要加括號。',null,null,1500,4]]),1);
+P('k09','9 先算哪裡','（　）300＋(40－5×6)÷2＝？ ①1005 ②305 ③255 ④155',
+ ['括號先算：5×6＝30','40－30＝10','10÷2＝5','300＋5＝305','答案：②'],
+ ()=>orderFig(['300＋(40－5×6)÷2','300＋(40－30)÷2','300＋10÷2','300＋5','305']),XS([
+ ['先算括號裡面。括號裡面有減也有乘，先乘後減：5乘6，等於30。','5×6＝30',r=>orderOn(r,1),1400,0],
+ ['括號裡：40減30，等於10。','40－30＝10',r=>orderOn(r,2),1200,1],
+ ['括號外面，先除後加：10除以2，等於5。','10÷2＝5',r=>orderOn(r,3),1200,2],
+ ['最後300加5，等於305，答案選②。','300＋5＝305',r=>orderOn(r,4),1500,3]]),1);
+P('k10','10 先混合再平分','姐姐將3公升的檸檬汁和29公升的綠茶混合調成檸檬綠茶後，平分裝成16瓶，妹妹拿了4瓶，是拿了多少公升？',
+ ['先混合：3＋29＝32（公升）','一瓶：32÷16＝2（公升）','4瓶：2×4＝8（公升）','(3＋29)÷16×4＝8','答案：8公升'],
+ ()=>orderFig(['(3＋29)÷16×4','32÷16×4','2×4','8']),XS([
+ ['先混合：3公升加29公升，等於32公升。','3＋29＝32（公升）',r=>orderOn(r,1),1300,0],
+ ['平分裝成16瓶：一瓶是32除以16，等於2公升。','32÷16＝2（公升）',r=>orderOn(r,2),1300,1],
+ ['妹妹拿了4瓶：2乘4，等於8公升。','2×4＝8（公升）',r=>orderOn(r,3),1300,2],
+ ['寫成一個算式：括號3加29，除以16，再乘4，等於8公升。','(3＋29)÷16×4＝8',null,1500,3]]),1);
+P('k11','11 每瓶單價相差','豆漿5瓶裝特價125元，相同的豆漿8瓶裝特價176元，兩種包裝的每瓶豆漿單價相差多少元？',
+ ['5瓶裝：125÷5＝25（元）','8瓶裝：176÷8＝22（元）','25－22＝3（元）','答案：3元'],
+ ()=>wvFig([{w:5,h:25,lw:'5瓶裝',lh:'？元'},{w:8,h:22,lw:'8瓶裝',lh:'？元'}],{title:'一瓶多少元？'}),XS([
+ ['5瓶裝125元：一瓶是125除以5，等於25元。','125÷5＝25（元）',r=>wvTxt(r,0,'125元÷5＝25元'),1300,0],
+ ['8瓶裝176元：一瓶是176除以8，等於22元。','176÷8＝22（元）',r=>wvTxt(r,1,'176元÷8＝22元'),1300,1],
+ ['一瓶相差：25減22，等於3元。','125÷5－176÷8＝25－22＝3',null,1400,2],
+ ['所以每瓶豆漿單價相差3元。',null,null,1500,3]]),1);
+P('k12','12 人數變多了','老師將一包餅乾平分給6位學生後，每人剛好分到12片，且全部分完；如果臨時多增加2位學生，重新分配後，每位學生可以分到幾片？',
+ ['一包：6×12＝72（片）','人數：6＋2＝8（人）','72÷8＝9（片）','答案：9片'],
+ ()=>dvFig([{nodes:['6人','72片','9片'],ops:['×12','÷8'],sub:['每人12片','一包','每人']}]),XS([
+ ['先算一包有幾片：6位學生，每人12片，6乘12，等於72片。','6×12＝72（片）',r=>dvOn(r,0,1),1500,0],
+ ['多增加2位學生，變成6加2，等於8人。','6＋2＝8（人）',null,1200,1],
+ ['72片平分給8人：72除以8，等於9片。','72÷8＝9（片）',r=>dvOn(r,0,2),1300,2],
+ ['寫成一個算式：6乘12，除以括號6加2，等於9片。','6×12÷(6＋2)＝9',null,1500,3]]),1);
+PR.k13=PDIST('所以，85乘以括號6000加60，等於85乘6000，加上85乘60。');
+P('k13','13 分配律','85×(6000＋60)＝？',
+ ['85×6000＝510000','85×60＝5100','510000＋5100＝515100','答案：515100'],
+ ()=>arFig(85,[6000,60],{al:'85'}),XS([
+ ['長方形的寬是85，長是6000加60。','85×(6000＋60)',null,1200],
+ ['拆成兩塊：85乘6000，等於510000。','85×6000＝510000',r=>{arSplit(r);later(()=>arTxt(r,0,'85×6000＝510000'),1100)},1500,0],
+ ['85乘60，等於5100。','85×60＝5100',r=>arTxt(r,1,'85×60＝5100'),1300,1],
+ ['兩塊合起來：510000加5100，等於515100。','85×(6000＋60)＝85×6000＋85×60＝515100',r=>arAll(r,'510000＋5100＝515100'),1500,2]]),1);
+PR.k14=PDIST('所以，37個113加23個113，就是37加23個113。');
+P('k14','14 整理成一個算式','（　）37×113＋23×113＝？ ①37×(113＋23) ②(37＋23)×113 ③(37＋113)×23 ④37×(23×113)',
+ ['37×113：37個113','23×113：23個113','合起來：(37＋23)個113','(37＋23)×113＝60×113','答案：②'],
+ ()=>arFig(113,[37,23],{al:'113',wl:['37','23']}),XS([
+ ['37乘113，是37個113；23乘113，是23個113。','37×113＋23×113',r=>{arTxt(r,0,'37個113');arTxt(r,1,'23個113')},1400,0],
+ ['兩塊長方形的寬都是113，可以合併成一塊。','',r=>arAll(r,'(37＋23)×113'),1300,1],
+ ['合起來是37加23個113，就是括號37加23，乘以113。','37×113＋23×113＝(37＋23)×113',null,1400,2],
+ ['60乘113就很好算。答案選②。','＝60×113＝6780',null,1500,4]]),1);
+PR.k15=PDIST('所以，150乘以括號10減2，要減掉的是2個150。');
+P('k15','15 要減幾個150','（　）「150×(10－2)」可以寫成「150×10－2」。（對的打○，錯的打✗）',
+ ['150×(10－2)：8個150','＝150×10－150×2','150×10－2：10個150再減2','兩個不一樣','答案：✗'],
+ ()=>arFig(150,[8,2],{al:'150',wl:['8','2'],cut:true}),XS([
+ ['150乘括號10減2，是10個150，剪掉2個150。','150×(10－2)',r=>arCut(r),1400,0],
+ ['用分配律：等於150乘10，減掉150乘2。','＝150×10－150×2＝1500－300＝1200',null,1400,1],
+ ['題目寫150乘10減2，只減掉2，不是減掉2個150。','150×10－2＝1498',null,1400,2],
+ ['1200和1498不一樣，所以要打叉。',null,null,1500,4]]),1);
+PR.k16=PDIST('所以，97乘225，可以想成100個225，再剪掉3個225。');
+P('k16','16 接近100','（　）97×225＝（　　）×225 下面哪一個式子填入（　　）裡，可以比較快算出答案？ ①90＋7 ②80＋17 ③100－3 ④200－103',
+ ['97＝100－3','(100－3)×225','＝22500－675','＝21825','答案：③'],
+ ()=>arFig(225,[97,3],{al:'225',wl:['97','3'],cut:true}),XS([
+ ['97很接近100，97就是100減3。','97＝100－3',null,1300,0],
+ ['100個225，剪掉3個225。','(100－3)×225',r=>arCut(r),1400,1],
+ ['100乘225，等於22500；3乘225，等於675。22500減675，等於21825。','22500－675＝21825',null,1500,2],
+ ['乘100最好算，所以答案選③。',null,null,1500,4]]),1);
+PR.k17=PDIST('所以，一箱豆干減一箱海苔，就是每一包差的錢，乘以24包。');
+P('k17','17 一箱貴多少','一包豆干賣139元，一包海苔賣109元，每箱豆干和海苔都有24包，一箱豆干比一箱海苔貴多少元？',
+ ['一包差：139－109＝30（元）','24包：30×24＝720（元）','也可以：139×24－109×24','答案：720元'],
+ ()=>arFig(24,[109,30],{al:'24包',wl:['海苔109元','差30元']}),XS([
+ ['一包豆干比一包海苔貴139減109，等於30元。','139－109＝30（元）',r=>arTxt(r,1,'30元'),1300,0],
+ ['一箱有24包，每包都貴30元，一箱就貴30乘24，等於720元。','30×24＝720（元）',r=>arAll(r,'(139－109)×24＝720'),1400,1],
+ ['也可以先算兩箱：139乘24，減109乘24，答案一樣是720元。','139×24－109×24＝(139－109)×24',null,1500,2],
+ ['所以一箱豆干比一箱海苔貴720元。',null,null,1500,3]]),1);
+PR.k18=PDIST('所以，99個39再加1個39，就是100個39。');
+P('k18','18 99斤加1斤','（　）「蓮霧一斤賣39元，水果攤原本賣了99斤，後來又賣了1斤，共賣得多少元？」可以用算式39×99＋39算出正確答案。（對的打○，錯的打✗）',
+ ['99斤：39×99','1斤：39','39×99＋39＝39×(99＋1)','＝3900（元）','答案：○'],
+ ()=>arFig(39,[99,1],{al:'39元',wl:['99斤','1斤']}),XS([
+ ['99斤是39乘99元，1斤是39元，合起來就是39乘99加39。','39×99＋39',r=>{arTxt(r,0,'39×99')},1400,0],
+ ['39就是39乘1，用分配律：39乘括號99加1。','39×99＋39×1＝39×(99＋1)',r=>arTxt(r,1,'39'),1400,2],
+ ['39乘100，等於3900元。算式正確，要打圈。','39×100＝3900',r=>arAll(r,'39×(99＋1)＝3900'),1500,4]]),1);
+PR.k19=PAVG('所以，丁丁四次的成績，也可以取多補少，或用總和除以4。');
+P('k19','19 四次的平均','丁丁四次數學平時考試的成績分別是89分、95分、94分和98分，他這四次考試的平均分數是幾分？',
+ ['總和：89＋95＋94＋98＝376','376÷4＝94','答案：94分'],
+ ()=>lvFig([89,95,94,98],['第1次','第2次','第3次','第4次'],{title:'四次成績'}),XS([
+ ['先算總和：89加95加94加98，等於376分。','89＋95＋94＋98＝376',r=>lvHead(r,'總和 376 分'),1400,0],
+ ['平均就是總和除以次數：376除以4，等於94分。','376÷4＝94',r=>lvAvg(r,94,'平均 94'),1400,1],
+ ['取多補少看看：多的補給少的，四次都變成94分。','',r=>lvLevel(r,94),1600],
+ ['所以平均分數是94分。',null,null,1500,2]]),1);
+PR.k20=PWAVG('所以，前20天和後10天，要先算總組數，再除以30天。');
+P('k20','20 前幾天、後幾天','照相館6月的前20天每天都幫14組客人拍全家福，後10天每天都幫23組客人拍全家福。平均一天幫幾組客人拍全家福？',
+ ['前20天：14×20＝280（組）','後10天：23×10＝230（組）','共：280＋230＝510（組）','510÷(20＋10)＝17','答案：17組'],
+ ()=>wvFig([{w:20,h:14,lw:'前20天',lh:'每天14組'},{w:10,h:23,lw:'後10天',lh:'每天23組'}],{title:'6月一共30天'}),XS([
+ ['前20天，每天14組：14乘20，等於280組。','14×20＝280（組）',r=>wvTxt(r,0,'280組'),1400,0],
+ ['後10天，每天23組：23乘10，等於230組。','23×10＝230（組）',r=>wvTxt(r,1,'230組'),1300,1],
+ ['一共280加230，等於510組。','280＋230＝510（組）',null,1200,2],
+ ['攤平到30天：510除以30，等於17組。','510÷(20＋10)＝17（組）',r=>wvFlat(r,17,'攤平：每天17組'),1600,3],
+ ['所以平均一天拍17組。',null,null,1500,4]]),1);
+P('k21','21 不知道的那一科','志誠這次月考各科的分數為：國語85分、數學92分、自然88分、社會？分，如果這次月考志誠的平均分數是82分，那麼他的社會考了幾分？',
+ ['四科總分：82×4＝328','三科：85＋92＋88＝265','社會：328－265＝63','答案：63分'],
+ ()=>lvFig([85,92,88,null],['國語','數學','自然','社會'],{title:'四科成績',max:92}),XS([
+ ['平均82分，四科的總分就是82乘4，等於328分。','82×4＝328',r=>{lvAvg(r,82,'平均 82');lvHead(r,'總分 82×4＝328')},1400,0],
+ ['已經知道三科：85加92加88，等於265分。','85＋92＋88＝265',null,1300,1],
+ ['社會就是328減265，等於63分。','328－265＝63',r=>lvTo(r,3,63,2000),1500,2],
+ ['所以社會考了63分。',null,null,1500,3]]),1);
+PR.k22=PWAVG('所以，男生的平均，要先算男生的總分，再除以男生的人數。');
+P('k22','22 全班、女生、男生','數學平時測驗，甲班28人的平均分數是86分，已知女生14人的平均分數是87分，則男生的平均分數是幾分？',
+ ['全班總分：86×28＝2408','女生總分：87×14＝1218','男生總分：2408－1218＝1190','男生：28－14＝14（人）','1190÷14＝85（分）'],
+ ()=>wvFig([{w:14,h:87,lw:'女生14人',lh:'平均87'},{w:14,h:85,lw:'男生14人',lh:'平均？'}],{title:'甲班28人，平均86分'}),XS([
+ ['全班28人，平均86分，全班總分是86乘28，等於2408分。','86×28＝2408',null,1400,0],
+ ['女生14人，平均87分，女生總分是87乘14，等於1218分。','87×14＝1218',r=>wvTxt(r,0,'1218分'),1400,1],
+ ['男生總分：2408減1218，等於1190分。','2408－1218＝1190',r=>wvTxt(r,1,'1190分'),1300,2],
+ ['男生有28減14，等於14人。1190除以14，等於85分。','1190÷14＝85',null,1500,4]]),1);
+PR.k23=PAVG('所以，三罐彈珠也一樣：先算平均，再把多的補給少的。');
+P('k23','23 取多補少','桌上有3罐彈珠，甲罐裡有34顆，乙罐裡有41顆，丙罐裡有24顆，平均一罐有幾顆彈珠？如果要讓每罐彈珠的數量相同，要從哪一罐拿幾顆到哪一罐？',
+ ['(34＋41＋24)÷3＝33','甲：34－33＝1（多1顆）','乙：41－33＝8（多8顆）','丙：33－24＝9（少9顆）','甲給丙1顆，乙給丙8顆'],
+ ()=>lvFig([34,41,24],['甲罐','乙罐','丙罐'],{title:'三罐彈珠'}),XS([
+ ['先算平均：34加41加24，等於99顆；99除以3，等於33顆。','(34＋41＋24)÷3＝33',r=>lvAvg(r,33,'平均 33'),1400,0],
+ ['甲罐比33多1顆，乙罐比33多8顆。','34－33＝1　41－33＝8',r=>{lvNote(r,0,'多1');later(()=>lvNote(r,1,'多8'),700)},1400,1],
+ ['丙罐比33少9顆，剛好是1加8。','33－24＝9',r=>lvNote(r,2,'少9'),1300,3],
+ ['所以從甲罐拿1顆到丙罐，從乙罐拿8顆到丙罐，三罐都是33顆。','',r=>lvLevel(r,33),1600,4]]),1);
+PR.k24=PAVG('所以，分攤費用也一樣：先算平均，付多的要拿回來，付少的要補給別人。');
+P('k24','24 平均分攤','班上舉辦吃火鍋活動，三人一組，安安負責買肉，花了345元，婷婷負責買青菜，花了225元，小傑負責買湯底和飲料，花了147元，三人平均分攤費用，誰要給誰幾元？',
+ ['(345＋225＋147)÷3＝239','安安：345－239＝106（多付）','婷婷：239－225＝14（少付）','小傑：239－147＝92（少付）','婷婷給安安14元，小傑給安安92元'],
+ ()=>lvFig([345,225,147],['安安','婷婷','小傑'],{title:'三人付的錢'}),XS([
+ ['先算一人該付多少：345加225加147，等於717元；717除以3，等於239元。','(345＋225＋147)÷3＝239',r=>lvAvg(r,239,'每人 239'),1500,0],
+ ['安安付了345元，比239多付106元，要拿回來。','345－239＝106',r=>lvNote(r,0,'多付106'),1300,1],
+ ['婷婷少付14元，小傑少付92元。','239－225＝14　239－147＝92',r=>{lvNote(r,1,'少付14');later(()=>lvNote(r,2,'少付92'),700)},1400,3],
+ ['所以婷婷給安安14元，小傑給安安92元。14加92，剛好是106元。','14＋92＝106',r=>lvLevel(r,239),1600,4]]),1);
+P('k25','25 最少要考幾分','佳佳國語平時考前四次成績分別是83分、95分、88分和91分，第五次最少要考幾分，平均才能達到90分？',
+ ['五次總分：90×5＝450','前四次：83＋95＋88＋91＝357','450－357＝93','答案：93分'],
+ ()=>lvFig([83,95,88,91,null],['第1次','第2次','第3次','第4次','第5次'],{title:'平均要達到90分',max:95}),XS([
+ ['平均要達到90分，五次的總分至少是90乘5，等於450分。','90×5＝450',r=>{lvAvg(r,90,'平均 90');lvHead(r,'總分至少 90×5＝450')},1500,0],
+ ['前四次：83加95加88加91，等於357分。','83＋95＋88＋91＝357',null,1300,1],
+ ['第五次最少要450減357，等於93分。','450－357＝93',r=>lvTo(r,4,93,2000),1500,2],
+ ['所以第五次最少要考93分。',null,null,1500,3]]),1);
+LES_SET.kw=['k01','k02','k03','k04','k05','k06','k07','k08','k09','k10','k11','k12','k13','k14','k15','k16','k17','k18','k19','k20','k21','k22','k23','k24','k25'];
+LES_NAME.kw='看懂題目';
+function clsKw58(st){const ids=LES_SET.kw,steps=lessonSteps('kw'),names=ids.map(id=>STEPNAME[id]||'');st.innerHTML='<div class="lesbox"></div>';lessonStart($('.lesbox',st),{cls:true,watch:true,steps,chaps:ids.map((id,i)=>({at:i,name:STEPNAME[id]})),names})}
+
+/* ---------- 關鍵字（16張，都來自考卷） ---------- */
+TKW.length=0;TKW.push(
+ {k:'再平分成',g:'連除',c:'o',m:'先平分、再平分：一層一層除下去，也可以一次除以兩個數的乘積。',e:'480人先平分成5梯次，每梯次再平分成8隊，每一隊有幾人？',p:'480÷5÷8'},
+ {k:'每幾個裝成一包',g:'÷',c:'o',m:'每5顆裝成1包，每25包裝成1桶：一桶有5×25顆。',e:'2500顆軟糖，每5顆裝成1包，每25包裝成1桶，可以裝多少桶？',p:'2500÷(5×25)'},
+ {k:'各買',g:'先合成一組',c:'o',m:'兩種東西各買3份：先算一組多少元，再乘以3。',e:'蛋餅60元，蘿蔔糕50元，各買3份，共多少元？',p:'(60＋50)×3'},
+ {k:'找回',g:'－',c:'o',m:'帶多少錢，減掉花掉的錢，就是找回的錢。',e:'帶500元，花了330元，找回多少元？',p:'500－330'},
+ {k:'混合後平分',g:'先加括號',c:'t',m:'先混合再平分：加法要用括號包起來，先算。',e:'1800毫升綠茶加600毫升牛奶，平分裝成8杯，一杯幾毫升？',p:'(1800＋600)÷8'},
+ {k:'單價',g:'一個多少錢',c:'o',m:'5瓶裝125元，單價就是一瓶的價錢：125÷5。',e:'5瓶裝125元，每瓶單價多少元？',p:'125÷5'},
+ {k:'相差多少',g:'大－小',c:'o',m:'兩個量相差多少，用大的減小的。',e:'一瓶25元和一瓶22元，相差多少元？',p:'25－22'},
+ {k:'貴多少元',g:'分配律',c:'t',m:'每包都貴30元，24包就貴30×24元。',e:'一箱豆干比一箱海苔貴多少元？每箱24包。',p:'(139－109)×24'},
+ {k:'可以寫成',g:'分配律',c:'t',m:'檢查「可以寫成」：括號外的數，要乘到括號裡的每一個數。',e:'150×(10－2)可以寫成150×10－2嗎？',p:'150×10－150×2'},
+ {k:'比較快算出',g:'湊整',c:'t',m:'97接近100：97＝100－3，乘起來比較快。',e:'97×225，怎樣比較快算出答案？',p:'(100－3)×225'},
+ {k:'平均',g:'總和÷個數',c:'p',m:'平均：把全部加起來，再除以有幾個。也可以取多補少。',e:'89分、95分、94分、98分，平均幾分？',p:'376÷4'},
+ {k:'前幾天、後幾天',g:'先算總數',c:'p',m:'前20天每天14組，後10天每天23組：先算總組數，再除以全部的天數。',e:'平均一天幫幾組客人拍照？',p:'(14×20＋23×10)÷30'},
+ {k:'平均分攤',g:'誰給誰',c:'p',m:'先算一人該付多少；付少的人，把少付的錢給付多的人。',e:'三人付345元、225元、147元，誰要給誰幾元？',p:'717÷3＝239'},
+ {k:'最少要考幾分',g:'平均×次數',c:'p',m:'平均要達到90分，五次總分至少90×5，減掉前四次。',e:'前四次共357分，第五次最少考幾分，平均才能達到90分？',p:'90×5－357'},
+ {k:'另外一袋',g:'平均×袋數－已知',c:'p',m:'4袋平均1000公克，總重4000公克，減掉知道的3袋。',e:'4袋平均1000公克，3袋共3200公克，另外一袋幾公克？',p:'1000×4－3200'},
+ {k:'何者正確',g:'一個一個檢查',c:'p',m:'問「哪一個算式正確」：先自己列出算式，再一個一個對照選項。',e:'哪一個算式可以算出正確答案？',p:'①✗ ②✓'});
+
+renderClass=function(){clsUnpause();$$('#clsTabs .btn').forEach((b,i)=>b.classList.toggle('sel',i===CLS.scene));try{lessonStop()}catch(e){}TTS.stop();
+  const st=$('#clsStage');st.classList.remove('free');
+  if(CLS.scene===0)clsLesson(st);else if(CLS.scene===1)clsLevel(st);else if(CLS.scene===2)clsDist(st);else if(CLS.scene===3)clsKw58(st);else clsTkw(st)};
+/* 名師教室：移多補少改用考卷的題目 */
+LSTEP.us1={f:S=>{
+  S.stage(lvFig([20,10,15,7],['爸爸','媽媽','哥哥','小如'],{title:'一家四口吃水餃'}));
+  S.prob('小如一家四口吃水餃，爸爸吃20顆，媽媽吃10顆，哥哥吃15顆，小如吃7顆，平均一人吃幾顆水餃？');
+  lsRun(S,[{t:'把每個人吃的水餃顆數畫成長條。爸爸吃最多，小如吃最少。',gap:900},
+    {t:'先算平均：全部加起來，再除以人數。20加10加15加7，等於52顆；52除以4，等於13顆。',gap:1200,on:(r,eq)=>{eq(tokH('（20＋10＋15＋7）÷4＝52÷4＝13'));lvAvg(r,13,'平均 13')}},
+    {t:'取多補少看看：爸爸比13多7顆，哥哥比13多2顆；媽媽比13少3顆，小如比13少6顆。',gap:1200,on:(r,eq)=>{lvNote(r,0,'多7');lvNote(r,2,'多2');later(()=>{lvNote(r,1,'少3');lvNote(r,3,'少6')},800);eq(tokH('多的：7＋2＝9　少的：3＋6＝9'))}},
+    {t:'把多的9顆，補給少的。四個人都變成13顆，這就是平均。',gap:1500,on:(r,eq)=>{lvLevel(r,13);eq(tokH('平均：13顆'))}}],()=>S.ready());
+}};
+
+/* ===== 2026-12 看懂題目 5-8 END ===== */
 init();
 
 /* ================= 點數、角色、獎勵商店（三個數學遊戲共用同一份點數） ================= */
@@ -3264,7 +3714,7 @@ if(GEN==='A'){
       const it=items[st.i],t=typeof it==='string'?it:it.t,on=typeof it==='string'?null:it.on,g=(typeof it!=='string'&&it&&it.gap!=null)?it.gap:gap;
       if(st.called<st.i){st.called=st.i;on&&on()}
       const txt=spoken(t||''),ep=st.ep;
-      const done=()=>{if(gen!==TTS.gen||ep!==st.ep)return;if(SP2.paused){st.waiting=true;return}st.i++;later(()=>{if(gen===TTS.gen&&ep===st.ep)next()},g)};
+      const done=()=>{if(gen!==TTS.gen||ep!==st.ep)return;if(SP2.paused){st.waiting=true;return}st.i++;later(()=>{if(gen===TTS.gen&&ep===st.ep)next()},Math.max(g,(window.ANIM_END||0)-performance.now()+250))};
       if(!S.voice||!TTS.ok||!txt.trim()){later(done,txt.trim()?(S.voice?TTS.est(txt)*0.5:Math.max(350,TTS.est(txt)*0.4)):150);return}
       TTS.one(txt,gen,done);
     };
