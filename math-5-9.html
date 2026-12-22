@@ -2914,8 +2914,8 @@ function arSetText(r,k,t,col){const sv=arSv(r);if(!sv)return;sv.querySelectorAll
 function arDel(r,k){const sv=arSv(r);if(!sv)return;sv.querySelectorAll(`[data-k="${k}"]`).forEach(e=>{const o0=+(e.getAttribute('opacity')||1);an9(500,t=>e.setAttribute('opacity',(o0*(1-t)).toFixed(2)),()=>e.remove())});const D=AR[sv.dataset.id];if(D)delete D.sh[k]}
 function arNote(r,t,col){const sv=arSv(r);if(!sv)return;const e=sv.querySelector('.arn');e.textContent=t;e.setAttribute('fill',col||'#e03131');POP9(e);animHold(500)}
 /* 一格一格塗：x0,y0 開始 w×h 格，一排一排，標上編號 */
-function arFill(r,x0,y0,w,h,o){o=o||{};const D=arD(r);if(!D)return;const sv=arSv(r),g=sv.querySelector('.arb'),u=D.u,per=o.per||220;let n=0;
-  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=++n;later(()=>{g.insertAdjacentHTML('beforeend',`<g><rect x="${f1(PX(D,x0+i)+2)}" y="${f1(PY(D,y0+j)+2)}" width="${f1(u-4)}" height="${f1(u-4)}" rx="4" fill="${o.col||'#b2f2bb'}"/>${o.num===false?'':tx(PX(D,x0+i+.5),PY(D,y0+j+.5)+6,String(k),{fs:Math.min(18,u*.4),col:'#2b8a3e',sw:0})}</g>`);tap8()},k*per)}
+function arFill(r,x0,y0,w,h,o){o=o||{};const D=arD(r);if(!D)return;const sv=arSv(r),g=sv.querySelector('.arb'),u=D.u,per=o.per||220;let n=0;const st0=o.start||0;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=++n;later(()=>{const kk=k+st0;g.insertAdjacentHTML('beforeend',`<g><rect x="${f1(PX(D,x0+i)+2)}" y="${f1(PY(D,y0+j)+2)}" width="${f1(u-4)}" height="${f1(u-4)}" rx="4" fill="${o.col||'#b2f2bb'}"/>${o.num===false?'':tx(PX(D,x0+i+.5),PY(D,y0+j+.5)+6,String(kk),{fs:Math.min(18,u*.4),col:'#2b8a3e',sw:0})}</g>`);tap8()},k*per)}
   animHold(n*per+400)}
 /* 數字慢慢變：k 的文字，從 a 變到 b（例如面積） */
 function arCount(r,k,fmt,a,b,ms){an9(ms||1500,t=>arSetText(r,k,fmt(Math.round(a+(b-a)*t))))}
