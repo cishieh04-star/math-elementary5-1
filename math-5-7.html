@@ -895,6 +895,13 @@ svg.lsel .cand{cursor:pointer}
 
 .les-stage:has(>.lprob)>*:not(.lprob){margin-top:.5em!important}
 .les-stage>.lprob{z-index:3}
+.kqw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.3);width:100%;height:100%;min-height:0}
+.kq39{display:flex;flex-direction:column;gap:.15em;font-size:calc(var(--u)*.74);font-weight:900;flex:none;max-width:96%}
+.kq39 div{background:#fff4e6;border:2px solid #f08c00;border-radius:.6em;padding:.05em .6em;opacity:.18;transition:opacity .4s}
+.kq39 div.on{opacity:1}.kq39 div:last-child{background:#ebfbee;border-color:#2b8a3e;color:#2b8a3e}
+.kqf{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}.kqf svg{max-width:100%;max-height:100%}
+.k1f>svg{min-width:0;height:100%}.k1f>svg:first-child{flex:2 1 0}.lprob .kev{background:#d3f9d8;border-bottom:4px solid #2b8a3e;border-radius:.2em;display:inline-block}.lprob .fr.kev{outline:3px solid #2b8a3e;border-radius:.2em;background:#d3f9d8}.evb{display:flex;flex-direction:column;gap:.22em;width:100%;max-width:36em;max-height:100%;font-weight:900;font-size:calc(var(--u)*.72);margin:auto}.kqw:has(.evb) .kq39{display:none}.kqf:has(.evb){overflow-y:auto;align-items:flex-start}@media (max-width:700px){.evb{font-size:calc(var(--u)*1.0)}}.evh{color:#5f3dc4;font-size:1.15em;text-align:center}.evr{background:#fff;border:2px dashed #ced4da;border-radius:.5em;padding:.18em .6em;line-height:1.25;color:#adb5bd;transition:all .4s}.evr.on{border-style:solid;border-color:#f08c00;color:#1d2b3a;background:#fff9db}.evt.on{border-color:#e03131;background:#ffe3e3}.evs.on{border-color:#2b8a3e;background:#ebfbee}.lprob .kqs{background:#fff3bf;border-bottom:4px solid #f08c00;border-radius:.2em;transition:background .4s}.lprob .kwq{outline:3px solid #e03131;outline-offset:1px;border-radius:.25em;background:#ffe3e3;color:#c92a2a}.lprob .ku1{color:#1c7ed6;text-decoration:underline 3px}.lprob .ku2{color:#e8590c;text-decoration:underline 3px}.k1f>svg.bars,.k1f>svg.cake{flex:3 1 0}.k1f>svg.fr1{flex:1 1 0}
+@media (min-width:700px) and (min-aspect-ratio:4/3){.kqw{flex-direction:row;gap:calc(var(--u)*.6)}.kq39{max-width:40%;font-size:calc(var(--u)*.8)}.kqf{height:100%;width:auto;flex:1 1 0;min-width:0}.kqf svg{width:100%;height:100%}}
 </style>
 </head>
 <body>
@@ -925,7 +932,7 @@ svg.lsel .cand{cursor:pointer}
  </section>
  <section class="scr" id="class">
   <div class="bar"><button class="btn" id="clsHome">回首頁</button><span class="sp"></span><button class="btn vbtn"></button></div>
-  <div class="seg" id="clsTabs" style="margin-top:calc(var(--u)*.5)"><button class="btn sel">完整課程</button><button class="btn">摺一摺</button><button class="btn">畫另一半</button><button class="btn">關鍵字</button></div>
+  <div class="seg" id="clsTabs" style="margin-top:calc(var(--u)*.5)"><button class="btn sel">完整課程</button><button class="btn">摺一摺</button><button class="btn">畫另一半</button><button class="btn">看懂題目</button><button class="btn">關鍵字</button></div>
   <div class="stage" id="clsStage" style="margin-top:calc(var(--u)*.4)"></div>
  </section>
  <section class="scr" id="result">
@@ -1040,7 +1047,7 @@ function speakSeq(items,onAll,gap){
     const it=items[st.i],t=typeof it==='string'?it:it.t,on=typeof it==='string'?null:it.on,g=(typeof it!=='string'&&it&&it.gap!=null)?it.gap:gap;
     if(st.called<st.i){st.called=st.i;try{on&&on()}catch(e){console.error(e)}}
     const txt=spoken(t||''),ep=st.ep;
-    const done=()=>{if(gen!==TTS.gen||ep!==st.ep)return;if(SP.paused){st.waiting=true;return}st.i++;later(()=>{if(gen===TTS.gen&&ep===st.ep)next()},g)};
+    const done=()=>{if(gen!==TTS.gen||ep!==st.ep)return;if(SP.paused){st.waiting=true;return}st.i++;later(()=>{if(gen===TTS.gen&&ep===st.ep)next()},Math.max(g,(window.ANIM_END||0)-performance.now()+250))};
     if(!S.voice||!TTS.ok||!txt.trim()){later(done,txt.trim()?(S.voice?TTS.est(txt)*0.5:Math.max(500,TTS.est(txt)*0.45)):150);return}
     TTS.one(txt,gen,done);
   };
@@ -2306,6 +2313,348 @@ function init(){
   window.__M57={S,go,startFloor,startBoss,startDaily,startGroup,GCFG,QM,LV,buildQs,buildBoss,CLK,RUN:()=>RUN,openClass,openSettings,tryMake,LESSON,CLS,renderClass};
   go('cover');
 }
+/* ===== 2026-12 線對稱 5-7 START ===== */
+/* 3-6：畫圖用的小工具 */
+const K6={a:'#e8590c',b:'#1c7ed6',g:'#2f9e44',r:'#e03131',p:'#c2255c',v:'#7048e8',ink:'#1d2b3a',gray:'#868e96',h:'#d6336c'};
+function tx(x,y,t,o){o=o||{};return `<text class="${o.cls||''}"${o.data||''} x="${f1(x)}" y="${f1(y)}" text-anchor="${o.a||'middle'}" font-size="${o.fs||16}" font-weight="900" fill="${o.col||K6.ink}" paint-order="stroke" stroke="#fff" stroke-width="${o.sw==null?4:o.sw}" stroke-linejoin="round"${o.op!=null?` opacity="${o.op}"`:''}>${esc(t)}</text>`}
+const tap8=()=>{try{SFX.tap()}catch(e){}};
+const LSTEP={},STEPNAME={},LES_SET={},LES_NAME={};
+function lsRun(S,lines,cb){S.sp(lines.map(l=>typeof l==='string'?{t:l}:l),cb)}
+function lessonSteps(kind){return (LES_SET[kind]||[]).map(k=>({name:STEPNAME[k]||'',f:S=>LSTEP[k].f(S)}))}
+
+/* ===== 5-9 面積：會慢慢動的圖（剪、移、轉、推、拉長） ===== */
+window.ANIM_END=0;
+function animHold(ms){if(window.__fast)return;window.ANIM_END=Math.max(window.ANIM_END||0,performance.now()+ms)}
+const ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function an9(ms,f,done){animHold(ms+250);const n=Math.max(1,Math.round(ms/33));for(let i=1;i<=n;i++)later(()=>{f(ez(i/n));if(i===n&&done)done()},i*33)}
+const POP9=e=>{if(e&&e.animate)e.animate([{transform:'scale(1.35)',transformOrigin:'center',transformBox:'fill-box'},{transform:'scale(1)',transformOrigin:'center',transformBox:'fill-box'}],{duration:700})};
+const ARC=[['#d3f9d8','#2f9e44'],['#fff3bf','#f08c00'],['#d0ebff','#1c7ed6'],['#ffdeeb','#c2255c'],['#e5dbff','#7048e8'],['#ffe3e3','#e03131'],['#f1f3f5','#868e96']];
+const AR={};let ARID=0;
+/* 圖：o={view:[x0,y0,x1,y1](單位，y 往下), shapes:[{id,p,c,op,dash,hide}], grid:bool, H:像素高} */
+function arFig(o){const [x0,y0,x1,y1]=o.view,W=420,Hm=o.H||290,u=Math.min((W-30)/(x1-x0),(Hm-20)/(y1-y0)),H=(y1-y0)*u+20,ox=(W-(x1-x0)*u)/2,oy=10,id=++ARID;
+  const D={u,ox,oy,x0,y0,sh:{},W,H};AR[id]=D;let s='';
+  if(o.grid){for(let x=Math.ceil(x0);x<=x1;x++)s+=`<line x1="${f1(ox+(x-x0)*u)}" y1="${oy}" x2="${f1(ox+(x-x0)*u)}" y2="${f1(oy+(y1-y0)*u)}" stroke="#dee2e6" stroke-width="1"/>`;for(let y=Math.ceil(y0);y<=y1;y++)s+=`<line x1="${ox}" y1="${f1(oy+(y-y0)*u)}" x2="${f1(ox+(x1-x0)*u)}" y2="${f1(oy+(y-y0)*u)}" stroke="#dee2e6" stroke-width="1"/>`}
+  let sb='',ss='',st='';(o.shapes||[]).forEach(sh=>{const [fc,sc]=sh.col||ARC[sh.c||0];const pg=`<polygon data-k="${sh.id}" points="${ptsStr(D,sh.p)}" fill="${sh.white?'#fff':fc}" stroke="${sc}" stroke-width="${sh.thin?1.6:3}" stroke-linejoin="round"${sh.dash?' stroke-dasharray="7 5"':''} opacity="${sh.hide?0:(sh.op==null?1:sh.op)}"/>`;if(sh.back)sb+=pg;else ss+=pg;
+    D.sh[sh.id]={p:sh.p.map(q=>q.slice()),el:null,lab:null,labT:sh.lab,labC:sc};
+    if(sh.lab){const c=sh.p.reduce((a,q)=>[a[0]+q[0]/sh.p.length,a[1]+q[1]/sh.p.length],[0,0]);st+=tx(PX(D,c[0]),PY(D,c[1])+6,sh.lab,{fs:17,col:sc,sw:3,cls:'arsl',data:` data-k="${sh.id}"`,op:sh.hide?0:1})}});
+  s+=`<g class="arb">${sb}</g><g class="ars">${ss}</g><g class="arl"></g><g class="art">${st}</g>`;
+  const sv=`<svg class="ag ar9" viewBox="0 0 ${W} ${f1(H+30)}" data-id="${id}">${s}<text class="arn" x="${W/2}" y="${f1(H+22)}" text-anchor="middle" font-size="19" font-weight="900" fill="#e03131" paint-order="stroke" stroke="#fff" stroke-width="4"></text></svg>`;
+  return sv}
+const arSv=r=>r&&(r.matches&&r.matches('svg.ar9')?r:r.querySelector('svg.ar9'));
+const arD=r=>{const sv=arSv(r);if(!sv)return null;const D=AR[sv.dataset.id];if(D)Object.keys(D.sh).forEach(k=>{const S=D.sh[k];if(!S.el){S.el=sv.querySelector(`polygon[data-k="${k}"]`);S.lab=sv.querySelector(`.arsl[data-k="${k}"]`)}});return D};
+const PX=(D,x)=>D.ox+(x-D.x0)*D.u,PY=(D,y)=>D.oy+(y-D.y0)*D.u;
+const ptsStr=(D,p)=>p.map(([x,y])=>`${f1(PX(D,x))},${f1(PY(D,y))}`).join(' ');
+function arAdd(sv,s){const D=AR[sv.dataset.id];const [fc,sc]=s.col||ARC[s.c||0];const g=sv.querySelector(s.back?'.arb':'.ars');
+  g.insertAdjacentHTML('beforeend',`<polygon data-k="${s.id}" points="${ptsStr(D,s.p)}" fill="${s.white?'#fff':fc}" stroke="${sc}" stroke-width="${s.thin?1.6:3}" stroke-linejoin="round"${s.dash?' stroke-dasharray="7 5"':''} opacity="${s.hide?0:(s.op==null?1:s.op)}"/>`);
+  D.sh[s.id]={p:s.p.map(q=>q.slice()),el:g.lastElementChild,lab:null};if(s.lab)arShapeLab(sv,s.id,s.lab,sc)}
+function arShapeLab(sv,k,t,col){const D=AR[sv.dataset.id],S=D.sh[k];const c=S.p.reduce((a,q)=>[a[0]+q[0]/S.p.length,a[1]+q[1]/S.p.length],[0,0]);
+  sv.querySelector('.art').insertAdjacentHTML('beforeend',tx(PX(D,c[0]),PY(D,c[1])+6,t,{fs:17,col:col||K6.ink,sw:3,cls:'arsl',data:` data-k="${k}"`}));S.lab=sv.querySelector('.art').lastElementChild}
+function arSetP(D,k,p){const S=D.sh[k];S.p=p;S.el.setAttribute('points',ptsStr(D,p));if(S.lab){const c=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);S.lab.setAttribute('x',f1(PX(D,c[0])));S.lab.setAttribute('y',f1(PY(D,c[1])+6))}}
+/* 新增一塊 */
+function arNew(r,s,ms){const sv=arSv(r);if(!sv)return;arD(r);s=Object.assign({hide:true},s);arAdd(sv,s);const S=AR[sv.dataset.id].sh[s.id];an9(ms||800,t=>S.el.setAttribute('opacity',(t*(s.op==null?1:s.op)).toFixed(2)));tap8()}
+function arOp(r,k,to,ms){const D=arD(r);if(!D||!D.sh[k])return;const e=D.sh[k].el,o0=+(e.getAttribute('opacity')||1);an9(ms||800,t=>{e.setAttribute('opacity',(o0+(to-o0)*t).toFixed(2));if(D.sh[k].lab)D.sh[k].lab.setAttribute('opacity',(o0+(to-o0)*t).toFixed(2))})}
+/* 變形：每一個點慢慢移到新的位置 */
+function arMorph(r,k,to,ms){const D=arD(r);if(!D||!D.sh[k])return;const a=D.sh[k].p.map(q=>q.slice());an9(ms||2200,t=>arSetP(D,k,a.map((q,i)=>[q[0]+(to[i][0]-q[0])*t,q[1]+(to[i][1]-q[1])*t])))}
+function arMove(r,k,dx,dy,ms){const D=arD(r);if(!D||!D.sh[k])return;arMorph(r,k,D.sh[k].p.map(q=>[q[0]+dx,q[1]+(dy||0)]),ms||2600);tap8()}
+/* 繞著一個點轉 deg 度（慢慢轉） */
+function arRot(r,k,cx,cy,deg,ms){const D=arD(r);if(!D||!D.sh[k])return;const a=D.sh[k].p.map(q=>q.slice());an9(ms||3000,t=>{const th=deg*t*Math.PI/180,c=Math.cos(th),s=Math.sin(th);arSetP(D,k,a.map(([x,y])=>[cx+(x-cx)*c-(y-cy)*s,cy+(x-cx)*s+(y-cy)*c]))});tap8()}
+/* 線：k、兩點，慢慢畫出來 */
+function arLine(r,k,p,q,o){o=o||{};const D=arD(r);if(!D)return;const sv=arSv(r);const col=o.col||K6.h;sv.querySelector('.arl').insertAdjacentHTML('beforeend',`<line data-k="${k}" x1="${f1(PX(D,p[0]))}" y1="${f1(PY(D,p[1]))}" x2="${f1(PX(D,p[0]))}" y2="${f1(PY(D,p[1]))}" stroke="${col}" stroke-width="${o.w||3}"${o.dash===false?'':' stroke-dasharray="7 5"'} stroke-linecap="round"/>`);
+  const e=sv.querySelector('.arl').lastElementChild;an9(o.ms||1400,t=>{e.setAttribute('x2',f1(PX(D,p[0]+(q[0]-p[0])*t)));e.setAttribute('y2',f1(PY(D,p[1]+(q[1]-p[1])*t)))},()=>{if(o.sq){const x=PX(D,q[0]),y=PY(D,q[1]),d=o.sq;sv.querySelector('.arl').insertAdjacentHTML('beforeend',`<path data-k="${k}" d="M${f1(x+10*d)} ${f1(y)} v-10 h${-10*d}" fill="none" stroke="${col}" stroke-width="2"/>`)}if(o.t)arText(r,k,(p[0]+q[0])/2+(o.tx||0),(p[1]+q[1])/2+(o.ty||0),o.t,{col,a:o.a})});tap8()}
+/* 高：從頂點慢慢往下畫，畫完加直角記號 */
+const arHt=(r,k,top,foot,t,o)=>arLine(r,k,top,foot,Object.assign({sq:1,t,tx:.15,a:'start',ms:1600},o||{}));
+function arText(r,k,x,y,t,o){o=o||{};const D=arD(r);if(!D)return;const sv=arSv(r);sv.querySelector('.art').insertAdjacentHTML('beforeend',tx(PX(D,x),PY(D,y)+6,t,{fs:o.fs||17,col:o.col||K6.ink,sw:3,a:o.a,cls:'arx',data:` data-k="${k}"`}));const e=sv.querySelector('.art').lastElementChild;e.setAttribute('opacity','0');an9(500,v=>e.setAttribute('opacity',v.toFixed(2)))}
+function arSetText(r,k,t,col){const sv=arSv(r);if(!sv)return;sv.querySelectorAll(`.art [data-k="${k}"]`).forEach(e=>{e.textContent=t;if(col)e.setAttribute('fill',col)})}
+function arDel(r,k){const sv=arSv(r);if(!sv)return;sv.querySelectorAll(`[data-k="${k}"]`).forEach(e=>{const o0=+(e.getAttribute('opacity')||1);an9(500,t=>e.setAttribute('opacity',(o0*(1-t)).toFixed(2)),()=>e.remove())});const D=AR[sv.dataset.id];if(D)delete D.sh[k]}
+function arNote(r,t,col){const sv=arSv(r);if(!sv)return;const e=sv.querySelector('.arn');e.textContent=t;e.setAttribute('fill',col||'#e03131');POP9(e);animHold(500)}
+/* 一格一格塗：x0,y0 開始 w×h 格，一排一排，標上編號 */
+function arFill(r,x0,y0,w,h,o){o=o||{};const D=arD(r);if(!D)return;const sv=arSv(r),g=sv.querySelector('.arb'),u=D.u,per=o.per||220;let n=0;const st0=o.start||0;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=++n;later(()=>{const kk=k+st0;g.insertAdjacentHTML('beforeend',`<g><rect x="${f1(PX(D,x0+i)+2)}" y="${f1(PY(D,y0+j)+2)}" width="${f1(u-4)}" height="${f1(u-4)}" rx="4" fill="${o.col||'#b2f2bb'}"/>${o.num===false?'':tx(PX(D,x0+i+.5),PY(D,y0+j+.5)+6,String(kk),{fs:Math.min(18,u*.4),col:'#2b8a3e',sw:0})}</g>`);tap8()},k*per)}
+  animHold(n*per+400)}
+/* 數字慢慢變：k 的文字，從 a 變到 b（例如面積） */
+function arCount(r,k,fmt,a,b,ms){an9(ms||1500,t=>arSetText(r,k,fmt(Math.round(a+(b-a)*t))))}
+
+/* ===== 2026-12 看懂題目（6-9）：小偵探，題目都來自課本、習作、考卷 ===== */
+function lfx(){tap8()}
+{const _sp9=spoken;spoken=function(s){s=String(s).replace(/是（　　）形/g,'是什麼形').replace(/（　　）倍/g,'幾倍').replace(/（　　）/g,'多少').replace(/（　）/g,'').replace(/（對的打○，錯的打✗）/g,'。對的打圈，錯的打叉。').replace(/\((\d)\)/g,'，第$1小題，').replace(/第([①②③④])個/g,(m,c)=>'第'+'一二三四'['①②③④'.indexOf(c)]+'個').replace(/選([①②③④])/g,(m,c)=>'選'+'一二三四'['①②③④'.indexOf(c)]).replace(/①/g,'，選項一，').replace(/②/g,'，選項二，').replace(/③/g,'，選項三，').replace(/④/g,'，選項四，').replace(/○/g,'圈').replace(/✗/g,'叉').replace(/(\d+(?:\.\d+)?)％/g,'百分之$1').replace(/(\d)cm/g,'$1公分').replace(/≈/g,'大約').replace(/(^|[^\d.])2張/g,'$1兩張');return _sp9(s).replace(/邊長度/g,'邊長').replace(/周長度/g,'周長')}}
+const kqHTML=rows=>`<div class="kq39">${rows.map((t,i)=>`<div data-i="${i}">${tokH(t)}</div>`).join('')}</div>`;
+const kqOn=(r,i)=>{const e=r&&r.querySelector(`.kq39 div[data-i="${i}"]`);if(e){[...e.parentNode.children].forEach(x=>x.classList.toggle('cur',x===e));e.classList.add('on');lfx()}};
+const kqStage=(rows,fig)=>`<div class="kqw">${kqHTML(rows)}<div class="kqf">${fig}</div></div>`;
+const kqSwap=(r,fig)=>{const f=r&&r.querySelector('.kqf');if(f)f.innerHTML=fig};
+function kwMark(root,word,cls){if(!root||!word)return null;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,first=null;const hits=[];
+  while((n=w.nextNode())){if(n.parentNode&&n.parentNode.closest&&(n.parentNode.closest('.fr')||n.parentNode.closest('.lpt')))continue;if(n.nodeValue.indexOf(word)>=0)hits.push(n)}
+  hits.forEach(t=>{let s=t.nodeValue,i,frag=document.createDocumentFragment(),last=0;while((i=s.indexOf(word,last))>=0){frag.appendChild(document.createTextNode(s.slice(last,i)));const sp=document.createElement('span');sp.className=cls;sp.textContent=word;frag.appendChild(sp);if(!first)first=sp;last=i+word.length;if(cls==='kqs')break}frag.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(frag,t)});return first}
+const kwP=r=>(r&&r.querySelector&&r.querySelector('.lprob'))||document.querySelector('.les-stage .lprob');
+function frMark(root,ab){if(!root)return;const[a,b]=ab.split('/');const e=[...root.querySelectorAll('.fr')].find(f=>{const i=f.querySelectorAll('i');return i.length===2&&i[0].textContent===a&&i[1].textContent===b});if(e){e.classList.add('kev');if(e.animate)e.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:800})}}
+const evBoard=d=>`<div class="evb"><div class="evh">🕵️ 小偵探證據板</div><div class="evr evt">任務：？</div>${d.ev.map((e,j)=>`<div class="evr eve" data-j="${j}">證據${j+1}：？</div>`).join('')}<div class="evr evs">破案：？</div></div>`;
+function evSet(r,sel,html){const e=r.querySelector('.evb '+sel);if(!e)return;e.innerHTML=html;e.classList.add('on');try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}if(e.animate)e.animate([{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:600});lfx()}
+const DTL=(d,ask,swap)=>{const kws=d.kw.map(x=>`「${x}」`).join('、'),n=d.ev.length,L=[
+  {t:`小偵探，我們來破案！先看最後一句問句：「${d.say||d.q+'？'}」`,gap:900,on:r=>{kwMark(kwP(r),d.q,'kqs');lfx()}},
+  {t:`任務的關鍵詞是${kws}。${d.m}`,gap:1400,on:r=>{const p=kwP(r),s=p&&(p.querySelector('.kqs')||p);d.kw.forEach((w,i)=>later(()=>{kwMark(s,w,'kwq');lfx()},i*700));evSet(r,'.evt','任務：'+d.kw.join('、')+' → '+tokH(d.m))}},
+  {t:`這個任務要找${n}個證據。小偵探，拿出放大鏡，我們一個一個找。`,gap:900}];
+  d.ev.forEach((e,j)=>{if(ask)L.push({t:`證據${j+1}在哪裡呢？`,gap:2200});
+    const said=e.u?`兩種單位「${d.u[0]}」和「${d.u[1]}」`:(e.s||e.mk);
+    L.push({t:`證據${j+1}：${e.u?'':'「'}${said}${e.u?'':'」'}。找到了！${e.m}。`,gap:1300,on:r=>{const p=kwP(r);if(e.u){kwMark(p,d.u[0],'ku1');later(()=>kwMark(p,d.u[1],'ku2'),700)}else if(e.fr)frMark(p,e.fr);else{const x=kwMark(p,e.mk,'kev');if(x&&x.animate)x.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:800})}
+      evSet(r,`.eve[data-j="${j}"]`,`證據${j+1}：${tokH(e.u?d.u[0]+' 和 '+d.u[1]:(e.s||e.mk))} → ${tokH(e.m)}`)}})});
+  L.push({t:`證據都找齊了，破案！${d.solve}。`,gap:1400,on:r=>evSet(r,'.evs','破案：'+tokH(d.solve))});
+  if(d.ch)L.push({t:d.ch+'。',gap:1500,on:r=>{const e=r.querySelector('.evb .evs');if(e){e.insertAdjacentHTML('beforeend','<br>'+tokH(d.ch));try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}lfx()}});
+  L.push({t:d.pr?'為什麼可以這樣想呢？我們先用圖，把道理看清楚。':'接著，我們用圖再看一次。',gap:900,on:r=>{if(swap)later(()=>swap(r),1500)}});return L};
+const PR={};
+const kqFirst=(o,pre)=>Object.assign({},o,{on:(r,eq)=>{pre(r);o.on&&o.on(r,eq)}});
+const KQ=(id,name,prob,rows,fig,lines,ask)=>{STEPNAME[id]=name;
+  LSTEP[id]={f:S=>{const pr=PR[id],d=Object.assign({pr:!!pr},KWD[id],DTE[id]);
+    const kl=DTL(d,ask,r=>{if(r.querySelector('.kqf .evb'))kqSwap(r,pr?pr.fig():fig())});
+    let pl=[];if(pr){pl=pr.L.slice();pl[0]=kqFirst(pl[0],r=>{if(r.querySelector('.kqf .evb'))kqSwap(r,pr.fig())});pl.push({t:'道理懂了，接著我們用圖，一步一步算。',gap:900})}
+    const ml=lines.slice();if(ml[0])ml[0]=kqFirst(ml[0],r=>{if(pr||r.querySelector('.kqf .evb'))kqSwap(r,fig())});
+    S.prob(prob);S.stage(kqStage(rows,evBoard(d)));lsRun(S,[{t:prob,gap:900},...kl,...pl,...ml],()=>S.ready())}}};
+/* 一句說明：[唸的話, 畫面算式, 圖的變動, 等多久, 亮第幾行] */
+const X=(t,e,f,g,ri)=>({t,gap:g==null?1100:g,on:(r,eq)=>{f&&f(r);e&&eq(tokH(e));if(ri!=null)kqOn(r,ri)}});
+const XS=a=>a.map(x=>X(...x));
+
+/* ===== 5-7 線對稱圖形：看懂題目＋美國小學的教法（圖會慢慢摺、慢慢翻） ===== */
+const G5=(view,shapes,o)=>()=>arFig(Object.assign({view,shapes},o||{}));
+/* 對一條線（A→B）做鏡射 */
+function mirP([x,y],A,B){const dx=B[0]-A[0],dy=B[1]-A[1],t=((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy),px=A[0]+t*dx,py=A[1]+t*dy;return [2*px-x,2*py-y]}
+/* 摺過去：k 這塊沿著 A→B 慢慢摺到另一邊 */
+function foldTo(r,k,A,B,ms){const D=arD(r);if(!D||!D.sh[k])return;arMorph(r,k,D.sh[k].p.map(p=>mirP(p,A,B)),ms||3200);tap8()}
+const ax=(r,k,A,B,col,ms)=>arLine(r,k,A,B,{col:col||K6.r,ms:ms||1200});
+const circP=(cx,cy,R,n)=>Array.from({length:n||48},(_,i)=>[cx+R*Math.cos(i/(n||48)*2*Math.PI),cy+R*Math.sin(i/(n||48)*2*Math.PI)]);
+const polyN=(cx,cy,R,n,rot)=>Array.from({length:n},(_,i)=>{const a=(rot==null?-Math.PI/2:rot)+i*2*Math.PI/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+const starP=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;return [cx+q*Math.cos(a),cy+q*Math.sin(a)]});
+const HOUSE=[[3,0],[6,3],[6,8],[0,8],[0,3]];
+/* ---------- 先看懂道理 ---------- */
+const P_FOLD=end=>({fig:G5([-.5,-1,6.5,7],[{id:'L',p:[[3,0],[3,8],[0,8],[0,3]],c:2},{id:'R',p:[[3,0],[6,3],[6,8],[3,8]],c:0,op:.85}],{view:[-1,-.8,7,8.6]}),L:XS([
+ ['先看這個房子形狀，從中間畫一條虛線。','',r=>ax(r,'a',[3,-.5],[3,8.5]),1400],
+ ['把右邊這一半，沿著虛線慢慢摺過去。','',r=>foldTo(r,'R',[3,0],[3,8],3600),3800],
+ ['兩邊完全疊在一起了！這樣的圖形，叫做線對稱圖形；摺線就是對稱軸。','對摺後完全疊合 → 線對稱圖形',null,1800],
+ [end||'能不能完全疊合，是判斷的關鍵。',null,null,1300]])});
+const P_RECT=end=>({fig:G5([-1.5,-1.5,7.5,6.5],[{id:'B',p:[[0,0],[6,0],[6,4],[0,4]],c:2},{id:'T',p:[[0,0],[6,0],[6,4]],c:0,op:.8,hide:true}]),L:XS([
+ ['先用長方形試試看：直的對摺，左右疊合；橫的對摺，上下疊合。','',r=>{ax(r,'v',[3,-.6],[3,4.6]);later(()=>ax(r,'h',[-.6,2],[6.6,2]),1300)},2800],
+ ['那沿著對角線摺呢？把右上這一半，慢慢摺過去。','',r=>{arOp(r,'T',.8,600);ax(r,'d',[0,0],[6,4],K6.gray);later(()=>foldTo(r,'T',[0,0],[6,4],3600),700)},4600],
+ ['摺過去以後，角露出來了，沒有完全疊合。所以對角線不是長方形的對稱軸。','對角線 ✘',null,1800],
+ [end||'長方形只有2條對稱軸。',null,null,1300]])});
+const P_SQUARE=end=>({fig:G5([-1,-1,5,5],[{id:'B',p:[[0,0],[4,0],[4,4],[0,4]],c:2},{id:'T',p:[[0,0],[4,0],[4,4]],c:0,op:.8,hide:true}]),L:XS([
+ ['先看正方形：直的、橫的，都可以對摺。','',r=>{ax(r,'v',[2,-.6],[2,4.6]);later(()=>ax(r,'h',[-.6,2],[4.6,2]),1300)},2800],
+ ['沿著對角線摺，把一半慢慢摺過去，也完全疊合。','',r=>{arOp(r,'T',.8,600);ax(r,'d',[0,0],[4,4]);later(()=>foldTo(r,'T',[0,0],[4,4],3400),700)},4300],
+ ['另一條對角線也可以。正方形一共有4條對稱軸。','正方形：4條',r=>ax(r,'d2',[4,0],[0,4]),1700],
+ [end||'',null,null,600]])});
+const P_PARA=end=>({fig:G5([-1,-1,9,4],[{id:'B',p:[[2,0],[8,0],[6,3],[0,3]],c:2},{id:'H',p:[[4,0],[8,0],[6,3],[4,3]],c:0,op:.8}]),L:XS([
+ ['先看平行四邊形：從中間直的摺摺看。','',r=>ax(r,'v',[4,-.6],[4,3.6]),1300],
+ ['把右邊這一半，慢慢摺過去。','',r=>foldTo(r,'H',[4,0],[4,3],3400),3600],
+ ['斜的方向不一樣，沒有疊合。不管怎麼摺，都疊不起來。','✘ 不能疊合',null,1600],
+ [end||'平行四邊形沒有對稱軸。',null,null,1300]])});
+const P_REG=end=>({fig:G5([-3.4,-3.4,3.4,3.4],[{id:'P',p:polyN(0,0,3,6,0),c:4}]),L:XS([
+ ['先看正六邊形：6條邊一樣長。','',null,1100],
+ ['連接相對的頂點，有3條對稱軸；連接相對邊的中點，又有3條。','',r=>{const P=polyN(0,0,3.3,12,0);for(let i=0;i<6;i++)later(()=>ax(r,'a'+i,P[i],P[i+6],GCOLR[i%3],900),i*1000)},6400],
+ ['一共6條。正幾邊形，就有幾條對稱軸。','正六邊形：6條',null,1500],
+ [end||'',null,null,600]])});
+const GCOLR=[K6.r,K6.b,K6.v];
+const P_CIRC=end=>({fig:G5([-3.4,-3.4,3.4,3.4],[{id:'C',p:circP(0,0,3),c:2}]),L:XS([
+ ['先看圓形：通過圓心的直線，對摺都會完全疊合。','',r=>ax(r,'a',[-3.3,0],[3.3,0]),1400],
+ ['這條線慢慢轉，每轉到一個地方，都是對稱軸。','',r=>{for(let i=1;i<8;i++){const a=i*Math.PI/8;later(()=>ax(r,'a'+i,[-3.3*Math.cos(a),-3.3*Math.sin(a)],[3.3*Math.cos(a),3.3*Math.sin(a)],K6.r,600),i*650)}},5600],
+ [end||'圓形有無數條對稱軸。',null,null,1400]])});
+const P_DIST=end=>({fig:G5([-.5,-.5,8.5,5.5],[],{grid:true}),L:XS([
+ ['先看方格紙上的對稱軸，和左邊的一個點。','',r=>{ax(r,'a',[4,-.4],[4,5.4]);arText(r,'p',1,2.3,'●',{col:K6.b,fs:22})},1400],
+ ['這個點離對稱軸3格。','3格',r=>arLine(r,'l1',[1,2],[4,2],{col:K6.b,dash:false,t:'3格',ty:-.4}),1600],
+ ['它的對稱點，在另一邊，也離對稱軸3格。對稱點和對稱軸的距離一樣。','另一邊也3格',r=>{arLine(r,'l2',[4,2],[7,2],{col:K6.g,dash:false,t:'3格',ty:-.4});later(()=>arText(r,'q',7,2.3,'●',{col:K6.g,fs:22}),1500)},2400],
+ [end||'',null,null,600]])});
+const P_GRID=end=>({fig:G5([-.5,-.5,8.5,4.5],[{id:'L',p:[[2,0],[4,0],[4,3],[1,3],[1,1],[2,1]],c:2},{id:'R',p:[[2,0],[4,0],[4,3],[1,3],[1,1],[2,1]],c:0,op:.8}],{grid:true}),L:XS([
+ ['先看方格紙：虛線是對稱軸，左邊塗了幾格。','',r=>ax(r,'a',[4,-.4],[4,3.4]),1300],
+ ['把左邊這一半，翻到另一邊。','',r=>foldTo(r,'R',[4,0],[4,3],3400),3600],
+ [end||'左邊有幾格，右邊就有幾格。',null,null,1400]])});
+const P_SIDE=end=>({fig:G5([-1,-.8,7,8.6],[{id:'H',p:HOUSE,c:2}]),L:XS([
+ ['先看圖：沿著對稱軸對摺，左邊的邊和右邊的邊疊在一起。','',r=>ax(r,'a',[3,-.5],[3,8.5]),1400],
+ ['疊在一起的邊，叫做對稱邊，一樣長。','對稱邊一樣長',r=>{arLine(r,'s1',[0,3],[0,8],{col:K6.b,dash:false,w:6});arLine(r,'s2',[6,3],[6,8],{col:K6.b,dash:false,w:6})},1700],
+ [end||'知道一邊，就知道它的對稱邊。',null,null,1300]])});
+const P_ANG=end=>({fig:G5([-.5,-.8,6.5,6],[{id:'T',p:[[3,0],[5.5,5],[.5,5]],c:1}]),L:XS([
+ ['先看圖：這個三角形是線對稱圖形，對稱軸從頂點往下。','',r=>ax(r,'a',[3,-.5],[3,5.5]),1400],
+ ['對摺以後，左下的角和右下的角疊在一起，叫做對稱角，一樣大。','對稱角一樣大',r=>{arText(r,'b',1.3,4.6,'●',{col:K6.b});arText(r,'c',4.7,4.6,'●',{col:K6.b})},1800],
+ [end||'',null,null,600]])});
+const P_CUT=end=>({fig:G5([-.5,-.5,7.5,5.5],[{id:'P',p:[[3,0],[3,5],[0,5]],c:1},{id:'Q',p:[[3,0],[3,5],[0,5]],c:1,op:.85,hide:true}]),L:XS([
+ ['先看圖：紙對摺，摺線在右邊。沿著斜線剪下一個三角形。','',r=>ax(r,'a',[3,-.3],[3,5.3]),1500],
+ ['把剪下來的紙打開：另一半，從摺線慢慢翻過去。','',r=>{arOp(r,'Q',.85,500);later(()=>foldTo(r,'Q',[3,0],[3,5],3400),600)},4300],
+ [end||'打開以後，摺線變成中間的對稱軸，兩邊一模一樣。',null,null,1500]])});
+const P_AREA=end=>({fig:G5([-1,-.8,7,8.6],[{id:'L',p:[[3,0],[3,8],[0,8],[0,3]],c:2},{id:'R',p:[[3,0],[3,8],[0,8],[0,3]],c:0,op:.85,hide:true}]),L:XS([
+ ['先看圖：知道一半的面積。','',r=>ax(r,'a',[3,-.5],[3,8.5]),1200],
+ ['另一半，和它一模一樣。','',r=>{arOp(r,'R',.85,500);later(()=>foldTo(r,'R',[3,0],[3,8],3200),600)},4000],
+ [end||'整個圖形的面積，就是一半的2倍。',null,null,1400]])});
+
+/* ---------- 問句、證據 ---------- */
+const KWD={
+ k01:{q:'對摺的摺線，就是這個圖形的（　　）',say:'對摺後兩邊能完全疊合的圖形，叫做什麼？對摺的摺線，叫做什麼？',kw:['完全疊合','摺線'],m:'說出名稱'},
+ k02:{q:'到對稱軸的距離會相等',say:'兩個對稱點到對稱軸的距離，會相等嗎？',kw:['對稱點','距離'],m:'想一想對稱點在對稱軸兩邊的位置'},
+ k03:{q:'右邊也會塗滿8格',say:'左邊塗滿8格，右邊也會塗滿8格嗎？',kw:['左右對稱','8格'],m:'左邊翻過去，就是右邊'},
+ k04:{q:'疊合的角叫做對稱角',say:'疊合的邊叫做對稱邊，疊合的角叫做對稱角嗎？',kw:['疊合的邊','疊合的角'],m:'說出名稱'},
+ k05:{q:'長方形有幾條對稱軸',say:'長方形有幾條對稱軸？',kw:['長方形','幾條'],m:'直的、橫的、斜的都摺摺看'},
+ k06:{q:'正方形有幾條對稱軸',say:'正方形有幾條對稱軸？',kw:['正方形','幾條'],m:'直的、橫的、對角線都摺摺看'},
+ k07:{q:'平行四邊形有幾條對稱軸',say:'平行四邊形有幾條對稱軸？',kw:['平行四邊形'],m:'摺摺看能不能疊合'},
+ k08:{q:'這個圖形有（　　）條對稱軸',say:'星星圖形有幾條對稱軸？',kw:['星星','對稱軸'],m:'從每一個尖角往中間摺'},
+ k09:{q:'圓形有幾條對稱軸',say:'圓形有幾條對稱軸？',kw:['圓形'],m:'通過圓心的線都摺摺看'},
+ k10:{q:'正六邊形有幾條對稱軸',say:'正六邊形有幾條對稱軸？',kw:['正六邊形'],m:'正幾邊形，就有幾條'},
+ k11:{q:'這個圖形的周長是多少公分',say:'這個圖形的周長是多少公分？',kw:['線對稱圖形','周長'],m:'對稱邊一樣長，一邊算兩次'},
+ k12:{q:'上面和下面的邊各是多少公分',say:'上面和下面的邊，各是多少公分？',kw:['周長是100公分','一樣長'],m:'先減掉知道的邊，再平分'},
+ k13:{q:'∠C是幾度',say:'角C是幾度？',kw:['對稱軸','∠B是65度'],m:'找出∠C的對稱角'},
+ k14:{q:'∠B是幾度',say:'角B是幾度？',kw:['∠A是50度','對稱軸'],m:'三個角合起來180度，∠B和∠C一樣大'},
+ k15:{q:'點B的對稱點是點（　　）',say:'點B的對稱點是哪一個點？',kw:['點B','對稱點'],m:'沿著對稱軸翻過去，看點B到了哪裡'},
+ k16:{q:'整個圖形一共有幾格',say:'畫完另一半，整個圖形一共有幾格？',kw:['左邊塗了5格','另一半'],m:'右邊和左邊一樣多'},
+ k17:{q:'會是什麼圖形',say:'左邊的圖案反射到鏡子上，會是什麼圖形？',kw:['鏡子','虛線上'],m:'鏡子裡的樣子，就是翻過去的另一半'},
+ k18:{q:'打開後會是什麼圖形',say:'剪下來的紙打開後，會是什麼圖形？',kw:['對摺','剪下','打開'],m:'摺線是對稱軸，兩邊一模一樣'},
+ k19:{q:'整個圖形的面積是多少平方公分',say:'整個圖形的面積是多少平方公分？',kw:['一半的面積是24平方公分'],m:'兩半一樣大'},
+ k20:{q:'是線對稱圖形',say:'下面哪一個英文字母是線對稱圖形？',kw:['英文字母','線對稱圖形'],m:'每個字母都摺摺看'}};
+const DTE={
+ k01:{ev:[{mk:'完全疊合',m:'完全疊合的圖形，叫做線對稱圖形'},{mk:'摺線',m:'摺線叫做對稱軸'}],solve:'線對稱圖形、對稱軸'},
+ k02:{ev:[{mk:'對稱點',m:'對摺時疊在一起的兩個點'},{mk:'距離',m:'一個點離對稱軸幾格，另一個也幾格'}],solve:'距離相等，要打圈'},
+ k03:{ev:[{mk:'左右對稱',m:'右邊是左邊翻過去的樣子'},{mk:'8格',m:'左邊8格'}],solve:'右邊也是8格，要打圈'},
+ k04:{ev:[{mk:'疊合的邊',m:'叫做對稱邊'},{mk:'疊合的角',m:'叫做對稱角'}],solve:'說法正確，要打圈'},
+ k05:{ev:[{mk:'長方形',m:'直的、橫的對摺可以疊合'},{mk:'幾條',m:'對角線摺過去，角會露出來'}],solve:'長方形有2條對稱軸'},
+ k06:{ev:[{mk:'正方形',m:'直的、橫的、兩條對角線，都能疊合'}],solve:'正方形有4條對稱軸'},
+ k07:{ev:[{mk:'平行四邊形',m:'怎麼摺都疊不起來'}],solve:'平行四邊形有0條對稱軸'},
+ k08:{ev:[{mk:'星星',m:'有5個尖角，每個尖角都能往中間摺'}],solve:'星星有5條對稱軸'},
+ k09:{ev:[{mk:'圓形',m:'通過圓心的每一條線都可以'}],solve:'圓形有無數條對稱軸'},
+ k10:{ev:[{mk:'正六邊形',m:'正幾邊形，就有幾條對稱軸'}],solve:'正六邊形有6條對稱軸'},
+ k11:{ev:[{mk:'屋頂斜邊5公分',m:'兩邊屋頂一樣，5×2＝10'},{mk:'牆8公分',m:'兩邊牆一樣，8×2＝16'},{mk:'底邊長8公分',m:'底邊8'}],solve:'10＋16＋8＝34，周長34公分'},
+ k12:{ev:[{mk:'25公分和8公分',m:'右邊也一樣：(25＋8)×2＝66'},{mk:'周長是100公分',m:'100－66＝34'},{mk:'一樣長',m:'上下兩條平分：34÷2'}],solve:'34÷2＝17，各是17公分'},
+ k13:{ev:[{mk:'∠B是65度',m:'∠B和∠C是對稱角'},{mk:'對稱軸',m:'對摺時∠B和∠C疊合'}],solve:'∠C也是65度'},
+ k14:{ev:[{mk:'∠A是50度',m:'三角形三個角合起來180度'},{mk:'對稱軸',m:'∠B和∠C一樣大'}],solve:'180－50＝130，130÷2＝65，∠B是65度'},
+ k15:{ev:[{mk:'點B',m:'點B在對稱軸左邊2格'},{mk:'對稱點',m:'右邊2格的是點F'}],solve:'點B的對稱點是點F'},
+ k16:{ev:[{mk:'左邊塗了5格',m:'左邊5格'},{mk:'另一半',m:'右邊也是5格'}],solve:'5＋5＝10，一共10格'},
+ k17:{ev:[{mk:'鏡子',m:'鏡子裡是翻過去的另一半'},{mk:'半個愛心',m:'兩個半個愛心合起來'}],solve:'會是一個完整的愛心'},
+ k18:{ev:[{mk:'對摺',m:'摺線是對稱軸'},{mk:'直角三角形',m:'一條直角邊在摺線上'}],solve:'打開後兩邊一樣長，是等腰三角形，選①'},
+ k19:{ev:[{mk:'一半的面積是24平方公分',m:'另一半也是24'}],solve:'24×2＝48，面積是48平方公分'},
+ k20:{ev:[{mk:'英文字母',m:'N、S、Z摺不起來'},{mk:'線對稱圖形',m:'A從中間直的摺，可以疊合'}],solve:'A是線對稱圖形，選③'}};
+
+/* ---------- 20 題 ---------- */
+PR.k01=P_FOLD('所以，完全疊合的圖形叫做線對稱圖形，摺線叫做對稱軸。');
+KQ('k01','1 名稱','對摺後兩邊能完全疊合的圖形，稱為（　　），對摺的摺線，就是這個圖形的（　　）。',['完全疊合 → 線對稱圖形','摺線 → 對稱軸'],G5([-1,-.8,7,8.6],[{id:'H',p:HOUSE,c:2}]),XS([
+ ['對摺後兩邊能完全疊合的圖形，叫做線對稱圖形。','線對稱圖形',null,1300,0],
+ ['對摺的摺線，叫做對稱軸。','對稱軸',r=>ax(r,'a',[3,-.5],[3,8.5]),1500,1]]),1);
+PR.k02=P_DIST('所以，兩個對稱點到對稱軸的距離一樣。');
+KQ('k02','2 對稱點的距離','（　）線對稱圖形中，兩個對稱點到對稱軸的距離會相等。（對的打○，錯的打✗）',['一邊3格','另一邊也3格','答案：○'],G5([-.5,-.5,8.5,5.5],[],{grid:true}),XS([
+ ['對摺的時候，兩個對稱點疊在一起。','',r=>{ax(r,'a',[4,-.4],[4,5.4]);arText(r,'p',2,3.3,'●',{col:K6.b,fs:22});arText(r,'q',6,3.3,'●',{col:K6.g,fs:22})},1500,0],
+ ['所以它們離對稱軸一樣遠：一邊2格，另一邊也2格。','2格＝2格',r=>{arLine(r,'l1',[2,3],[4,3],{col:K6.b,dash:false});arLine(r,'l2',[4,3],[6,3],{col:K6.g,dash:false})},1800,1],
+ ['這句話是對的，要打圈。',null,null,1200,2]]),1);
+PR.k03=P_GRID('所以，左邊有幾格，右邊就有幾格。');
+KQ('k03','3 方格紙塗格子','（　）在方格紙上畫左右對稱的線對稱圖形，對稱軸的左邊塗滿8格，右邊也會塗滿8格。（對的打○，錯的打✗）',['右邊是左邊翻過去','左8格，右也8格','答案：○'],G5([-.5,-.5,8.5,4.5],[],{grid:true}),XS([
+ ['左邊塗了8格。','左：8格',r=>{ax(r,'a',[4,-.4],[4,4.4]);arFill(r,1,0,3,2,{per:250});later(()=>arFill(r,2,2,2,1,{per:250,start:6}),1600)},2300,0],
+ ['右邊是左邊翻過去的樣子，格子一樣多。','右：也8格',r=>{arFill(r,4,0,3,2,{per:250,col:'#ffd8a8'});later(()=>arFill(r,4,2,2,1,{per:250,start:6,col:'#ffd8a8'}),1600)},2300,1],
+ ['所以右邊也是8格，要打圈。',null,null,1200,2]]),1);
+PR.k04=P_SIDE('所以，疊合的邊叫做對稱邊，疊合的角叫做對稱角。');
+KQ('k04','4 對稱邊、對稱角','（　）線對稱圖形沿著對稱軸摺疊時，疊合的邊叫做對稱邊，疊合的角叫做對稱角。（對的打○，錯的打✗）',['疊合的邊：對稱邊','疊合的角：對稱角','答案：○'],G5([-1,-.8,7,8.6],[{id:'H',p:HOUSE,c:2}]),XS([
+ ['疊在一起的邊，叫做對稱邊。','對稱邊',r=>{ax(r,'a',[3,-.5],[3,8.5]);arLine(r,'s1',[0,3],[0,8],{col:K6.b,dash:false,w:6});arLine(r,'s2',[6,3],[6,8],{col:K6.b,dash:false,w:6})},1600,0],
+ ['疊在一起的角，叫做對稱角。','對稱角',r=>{arText(r,'b',.5,7.4,'●',{col:K6.r});arText(r,'c',5.5,7.4,'●',{col:K6.r})},1400,1],
+ ['這句話是對的，要打圈。',null,null,1200,2]]),1);
+PR.k05=P_RECT('所以，長方形只有直的和橫的2條對稱軸。');
+KQ('k05','5 長方形','長方形有幾條對稱軸？',['直的 ✔','橫的 ✔','對角線 ✘','答案：2條'],G5([-1,-1,7,5],[{id:'B',p:[[0,0],[6,0],[6,4],[0,4]],c:2}]),XS([
+ ['直的對摺，可以疊合。','',r=>ax(r,'v',[3,-.6],[3,4.6]),1300,0],
+ ['橫的對摺，也可以疊合。','',r=>ax(r,'h',[-.6,2],[6.6,2]),1300,1],
+ ['對角線不行。','',null,1100,2],
+ ['長方形有2條對稱軸。','2條',null,1200,3]]),1);
+PR.k06=P_SQUARE('所以，正方形有4條對稱軸。');
+KQ('k06','6 正方形','正方形有幾條對稱軸？',['直的、橫的','兩條對角線','答案：4條'],G5([-1,-1,5,5],[{id:'B',p:[[0,0],[4,0],[4,4],[0,4]],c:2}]),XS([
+ ['直的、橫的，各1條。','',r=>{ax(r,'v',[2,-.6],[2,4.6]);later(()=>ax(r,'h',[-.6,2],[4.6,2]),1200)},2600,0],
+ ['兩條對角線，也各1條。','',r=>{ax(r,'d',[0,0],[4,4]);later(()=>ax(r,'d2',[4,0],[0,4]),1200)},2600,1],
+ ['正方形一共有4條對稱軸。','4條',null,1200,2]]),1);
+PR.k07=P_PARA('所以，平行四邊形沒有對稱軸。');
+KQ('k07','7 平行四邊形','平行四邊形有幾條對稱軸？',['直的摺 ✘','對角線摺 ✘','答案：0條'],G5([-1,-1,9,4],[{id:'B',p:[[2,0],[8,0],[6,3],[0,3]],c:2}]),XS([
+ ['不管是直的、橫的、還是沿著對角線摺，都疊不起來。','',null,1500,0],
+ ['所以平行四邊形不是線對稱圖形。','',null,1200,1],
+ ['平行四邊形有0條對稱軸。','0條',null,1200,2]]),1);
+PR.k08=P_REG('所以，星星有幾個尖角，就有幾條對稱軸。');
+KQ('k08','8 星星','妹妹畫了一個線對稱的星星圖形，有5個尖角。這個圖形有（　　）條對稱軸。',['5個尖角','每個尖角一條','答案：5條'],G5([-3.4,-3.4,3.4,3.4],[{id:'S',p:starP(0,.3,3.1,1.25),c:1}]),XS([
+ ['從每一個尖角，往中間摺。','',r=>{const P=starP(0,.3,3.1,1.25);for(let i=0;i<5;i++){const t=P[i*2],o=P[(i*2+5)%10];later(()=>ax(r,'a'+i,t,[2*0-t[0]+(o[0]-0)*0,0]&&[t[0]+(o[0]-t[0])*1.15,t[1]+(o[1]-t[1])*1.15],GCOLR[i%3],900),i*1000)}},5600,0],
+ ['5個尖角，就有5條對稱軸。','5條',null,1300,1]]),1);
+PR.k09=P_CIRC('所以，圓形有無數條對稱軸。');
+KQ('k09','9 圓形','圓形有幾條對稱軸？',['通過圓心的線都可以','答案：無數條'],G5([-3.4,-3.4,3.4,3.4],[{id:'C',p:circP(0,0,3),c:2}]),XS([
+ ['通過圓心的每一條直線，對摺都能疊合。','',r=>{for(let i=0;i<6;i++){const a=i*Math.PI/6;later(()=>ax(r,'a'+i,[-3.3*Math.cos(a),-3.3*Math.sin(a)],[3.3*Math.cos(a),3.3*Math.sin(a)],K6.r,600),i*600)}},4000,0],
+ ['數也數不完，圓形有無數條對稱軸。','無數條',null,1300,1]]),1);
+PR.k10=P_REG('所以，正六邊形有6條對稱軸。');
+KQ('k10','10 正六邊形','正六邊形有幾條對稱軸？',['正幾邊形就有幾條','答案：6條'],G5([-3.4,-3.4,3.4,3.4],[{id:'P',p:polyN(0,0,3,6,0),c:4}]),XS([
+ ['正六邊形，6條邊一樣長。','',null,1100,0],
+ ['正幾邊形，就有幾條對稱軸，所以是6條。','6條',null,1300,1]]),1);
+PR.k11=P_SIDE('所以，對稱邊一樣長，左邊的邊要算兩次。');
+KQ('k11','11 周長','下圖是一個線對稱的房子圖形，虛線是它的對稱軸。屋頂斜邊5公分，牆8公分，底邊長8公分，這個圖形的周長是多少公分？',['屋頂：5×2＝10','牆：8×2＝16','10＋16＋8＝34'],G5([-1.6,-.8,7.6,8.8],[{id:'H',p:HOUSE,c:2}]),XS([
+ ['屋頂兩邊對稱，一樣長：5乘以2，等於10。','5×2＝10',r=>{ax(r,'a',[3,-.5],[3,8.5]);arText(r,'r',1,1.2,'5',{a:'end'});arText(r,'r2',5,1.2,'5',{a:'start'})},1600,0],
+ ['兩面牆也一樣長：8乘以2，等於16。','8×2＝16',r=>{arText(r,'w',-.2,5.5,'8',{a:'end'});arText(r,'w2',6.2,5.5,'8',{a:'start'})},1500,1],
+ ['再加底邊8：10加16加8，等於34公分。','10＋16＋8＝34（公分）',r=>arText(r,'b',3,8.5,'8'),1600,2]]),1);
+PR.k12=P_SIDE('所以，先把對稱邊乘2，再用周長減掉，剩下的平分。');
+KQ('k12','12 周長反推','圖中是一個線對稱圖形，虛線是它的對稱軸，左邊的兩條邊是25公分和8公分，上面和下面兩條邊一樣長。如果周長是100公分，上面和下面的邊各是多少公分？',['(25＋8)×2＝66','100－66＝34','34÷2＝17'],G5([-1.5,-.8,9.5,7],[{id:'P',p:[[1,0],[7,0],[8,3],[7,6],[1,6],[0,3]],c:2}]),XS([
+ ['左右對稱：右邊也有25和8。(25加8)乘以2，等於66。','(25＋8)×2＝66',r=>ax(r,'a',[4,-.5],[4,6.5],K6.r),1700,0],
+ ['周長100減66，等於34，是上面和下面兩條邊的和。','100－66＝34',null,1500,1],
+ ['兩條一樣長：34除以2，等於17。各是17公分。','34÷2＝17（公分）',null,1500,2]]),1);
+PR.k13=P_ANG('所以，對稱角一樣大。');
+KQ('k13','13 對稱角','下面三角形是一個線對稱圖形，虛線是對稱軸，∠B是65度，∠C是幾度？',['∠B和∠C是對稱角','對稱角一樣大','答案：65度'],G5([-.5,-.8,6.5,6],[{id:'T',p:[[3,0],[5.5,5],[.5,5]],c:1}]),XS([
+ ['對摺時，∠B和∠C疊在一起，是對稱角。','',r=>{ax(r,'a',[3,-.5],[3,5.5]);arText(r,'B',.1,5.5,'B',{a:'end'});arText(r,'C',5.9,5.5,'C',{a:'start'})},1600,0],
+ ['對稱角一樣大。','∠B＝∠C',null,1100,1],
+ ['∠C也是65度。','∠C＝65°',null,1200,2]]),1);
+PR.k14=P_ANG('所以，∠B和∠C一樣大，用180度減掉∠A再平分。');
+KQ('k14','14 求底角','下面三角形是一個線對稱圖形，虛線是對稱軸，∠A是50度，∠B是幾度？',['180－50＝130','∠B＝∠C','130÷2＝65'],G5([-.5,-.8,6.5,6],[{id:'T',p:[[3,0],[5.5,5],[.5,5]],c:1}]),XS([
+ ['三角形三個角合起來是180度。180減50，等於130。','180－50＝130',r=>{ax(r,'a',[3,-.5],[3,5.5]);arText(r,'A',3,-.3,'A 50°',{col:K6.r})},1600,0],
+ ['∠B和∠C是對稱角，一樣大，平分130。','',null,1200,1],
+ ['130除以2，等於65。∠B是65度。','130÷2＝65（度）',null,1400,2]]),1);
+PR.k15=P_DIST('所以，看點B離對稱軸幾格，另一邊一樣幾格的點，就是它的對稱點。');
+KQ('k15','15 對稱點','下圖是一個線對稱圖形，虛線是它的對稱軸。點B的對稱點是點（　　）。',['點B在左邊2格','右邊2格是點F','答案：點F'],G5([-.5,-.5,8.5,5.5],[{id:'P',p:[[4,0],[2,2],[3,5],[5,5],[6,2]],c:2,op:.7}],{grid:true}),XS([
+ ['點B在對稱軸左邊2格。','左2格',r=>{ax(r,'a',[4,-.4],[4,5.4]);[['A',4,-.1,'middle'],['B',1.7,2.2,'end'],['C',2.7,5.4,'end'],['E',5.3,5.4,'start'],['F',6.3,2.2,'start']].forEach(([t,x,y,a])=>arText(r,'n'+t,x,y,t,{a,col:K6.b}));arLine(r,'l',[2,2],[4,2],{col:K6.b,dash:false})},1700,0],
+ ['右邊2格、同一排的點，是點F。','右2格 → F',r=>arLine(r,'l2',[4,2],[6,2],{col:K6.g,dash:false}),1500,1],
+ ['點B的對稱點是點F。',null,null,1200,2]]),1);
+PR.k16=P_GRID('所以，右邊的格子和左邊一樣多。');
+KQ('k16','16 畫另一半','虛線是對稱軸，對稱軸的左邊塗了5格，畫完另一半，整個圖形一共有幾格？',['左5格','右也5格','5＋5＝10'],G5([-.5,-.5,8.5,4.5],[],{grid:true}),XS([
+ ['左邊有5格。','左5格',r=>{ax(r,'a',[4,-.4],[4,4.4]);arFill(r,2,0,2,2,{per:300});later(()=>arFill(r,3,2,1,1,{per:300,start:4}),1300)},1800,0],
+ ['翻過去，右邊也有5格。','右5格',r=>{arFill(r,4,0,2,2,{per:300,col:'#ffd8a8'});later(()=>arFill(r,4,2,1,1,{per:300,start:4,col:'#ffd8a8'}),1300)},1800,1],
+ ['5加5，等於10格。','5＋5＝10（格）',null,1300,2]]),1);
+PR.k17=P_CUT('所以，鏡子裡是翻過去的另一半，合起來就是完整的圖形。');
+KQ('k17','17 鏡子','把鏡子放在虛線上，左邊的半個愛心反射到鏡子上，會是什麼圖形？',['鏡子：翻過去的另一半','答案：完整的愛心'],G5([-.5,-.5,6.5,5.5],[{id:'L',p:[[3,1],[2.2,.2],[1,0],[.2,.8],[0,2],[.8,3.4],[3,5]],c:3},{id:'R',p:[[3,1],[2.2,.2],[1,0],[.2,.8],[0,2],[.8,3.4],[3,5]],c:3,op:.6,hide:true}]),XS([
+ ['鏡子放在虛線上，鏡子裡會出現翻過去的另一半。','',r=>{ax(r,'a',[3,-.3],[3,5.3],K6.b);arOp(r,'R',.6,400);later(()=>foldTo(r,'R',[3,0],[3,5],3400),500)},4200,0],
+ ['兩個半個愛心合起來，是一個完整的愛心。','完整的愛心',null,1300,1]]),1);
+PR.k18=P_CUT('所以，打開以後，摺線兩邊一樣長。');
+KQ('k18','18 剪紙','把一張紙對摺後，沿著虛線剪下一個直角三角形，直角邊貼著摺線，打開後會是什麼圖形？①等腰三角形　②正方形　③長方形　④梯形',['摺線是對稱軸','兩邊一樣長','答案：①'],G5([-.5,-.5,7.5,5.5],[{id:'P',p:[[3,0],[3,5],[0,5]],c:1},{id:'Q',p:[[3,0],[3,5],[0,5]],c:1,op:.85,hide:true}]),XS([
+ ['摺線在右邊，剪下的直角三角形，一條直角邊貼著摺線。','',r=>ax(r,'a',[3,-.3],[3,5.3]),1400,0],
+ ['打開，另一半翻過去：左右兩條斜邊一樣長。','',r=>{arOp(r,'Q',.85,400);later(()=>foldTo(r,'Q',[3,0],[3,5],3400),500)},4200,1],
+ ['兩邊一樣長的三角形，是等腰三角形，選第1個。',null,null,1400,2]]),1);
+PR.k19=P_AREA('所以，整個圖形的面積，是一半的2倍。');
+KQ('k19','19 面積','下圖是一個線對稱圖形，虛線是它的對稱軸，一半的面積是24平方公分，整個圖形的面積是多少平方公分？',['兩半一樣大','24×2＝48'],G5([-1,-.8,7,8.6],[{id:'L',p:[[3,0],[3,8],[0,8],[0,3]],c:2,lab:'24'},{id:'R',p:[[3,0],[3,8],[0,8],[0,3]],c:0,op:.85,hide:true}]),XS([
+ ['另一半和這一半一模一樣，也是24平方公分。','',r=>{ax(r,'a',[3,-.5],[3,8.5]);arOp(r,'R',.85,400);later(()=>foldTo(r,'R',[3,0],[3,8],3200),500)},4000,0],
+ ['24乘以2，等於48平方公分。','24×2＝48（平方公分）',null,1400,1]]),1);
+PR.k20=P_FOLD('所以，每個字母都摺摺看，能完全疊合的才是線對稱圖形。');
+KQ('k20','20 英文字母','下面哪一個英文字母是線對稱圖形？①N　②S　③A　④Z',['N、S、Z：摺不起來','A：直的摺可以','答案：③'],G5([-.5,-.5,12.5,4.5],[]),XS([
+ ['N、S、Z，怎麼摺都疊不起來。','',r=>{[['N',1.5],['S',4.5],['A',7.5],['Z',10.5]].forEach(([t,x])=>arText(r,t,x,3,t,{fs:90,col:K6.ink}))},1500,0],
+ ['A從中間直的摺，左右可以完全疊合。','',r=>ax(r,'a',[7.5,-.3],[7.5,4.3]),1500,1],
+ ['A是線對稱圖形，選第3個。',null,null,1300,2]]),1);
+LES_SET.kw=Object.keys(KWD);LES_NAME.kw='看懂題目';
+function clsKw57(st){const steps=lessonSteps('kw'),chaps=LES_SET.kw.map((id,i)=>({at:i,name:STEPNAME[id]}));st.innerHTML='<div class="lesbox"></div>';lessonStart($('.lesbox',st),{cls:true,watch:true,steps,chaps})}
+/* 完整課程：多一段「美國小學的教法」 */
+LESSON.splice(LESSON.length-1,0,{k:'c8',name:'兩種畫法',steps:[
+ {name:'課本：數格子',f:S=>{S.prob('虛線是對稱軸，畫出另一半。');S.stage(arFig({view:[-.5,-.5,8.5,5.5],grid:true,shapes:[{id:'L',p:[[4,0],[2,1],[1,4],[4,4]],c:2}]}));lsRun(S,XS([
+   ['課本的畫法，是數格子：每一個點，離對稱軸幾格，另一邊也要幾格。','',r=>ax(r,'a',[4,-.4],[4,5.4]),1600],
+   ['左邊的點離對稱軸2格，右邊也數2格，點一個點。','2格 → 2格',r=>{arLine(r,'p1',[2,1],[4,1],{col:K6.b,dash:false});later(()=>{arLine(r,'q1',[4,1],[6,1],{col:K6.g,dash:false});arText(r,'d1',6,1.3,'●',{col:K6.g,fs:22})},1600)},3200],
+   ['下面的點離對稱軸3格，右邊也數3格，再點一個點。','3格 → 3格',r=>{arLine(r,'p2',[1,4],[4,4],{col:K6.b,dash:false});later(()=>{arLine(r,'q2',[4,4],[7,4],{col:K6.g,dash:false});arText(r,'d2',7,4.3,'●',{col:K6.g,fs:22})},1600)},3200],
+   ['再把點連起來，另一半就畫好了。','',r=>arNew(r,{id:'R',p:[[4,0],[6,1],[7,4],[4,4]],c:0,op:.8},1200),1600]]),()=>S.ready())}},
+ {name:'美國小學的教法：翻過去',f:S=>{S.prob('虛線是對稱軸，畫出另一半。');S.stage(arFig({view:[-.5,-.5,8.5,5.5],grid:true,shapes:[{id:'L',p:[[4,0],[2,1],[1,4],[4,4]],c:2},{id:'R',p:[[4,0],[2,1],[1,4],[4,4]],c:0,op:.75}]}));lsRun(S,XS([
+   ['再來看美國小學的教法：把半邊圖形描在透明紙上，整個翻過去。','',r=>ax(r,'a',[4,-.4],[4,5.4]),1600],
+   ['以對稱軸為摺線，慢慢翻過去。','',r=>foldTo(r,'R',[4,0],[4,4],4200),4400],
+   ['翻過去的樣子，就是另一半。像照鏡子一樣，左右相反。','翻過去＝另一半',null,1600],
+   ['課本的教法，是一個點一個點數格子；美國小學的教法，是整個翻過去。答案都一樣，你可以看看，哪一種比較適合你。','課本：數格子　美國小學：翻過去',null,2200]]),()=>S.ready())}}]});
+renderClass=function(){spUnfreeze();$$('#clsTabs .btn').forEach((b,i)=>b.classList.toggle('sel',i===CLS.scene));lessonStop();TTS.stop();
+  const st=$('#clsStage');st.classList.remove('free');[clsLesson,clsFold,clsDraw,clsKw57,clsTkw][CLS.scene](st)};
+{const _sp=spoken;spoken=function(s){s=String(s).replace(/稱為（　+），對摺的摺線，就是這個圖形的（　+）/g,'稱為什麼，對摺的摺線，就是這個圖形的什麼').replace(/點（　+）/g,'哪一個點').replace(/有（　+）條/g,'有幾條').replace(/([①②③④])/g,(m,c)=>'選項'+'一二三四'['①②③④'.indexOf(c)]+'，').replace(/∠([A-Z])/g,'角$1');return _sp(s)}}
+/* ---------- 關鍵字 ---------- */
+TKW.length=0;TKW.push(
+ {k:'完全疊合',g:'線對稱圖形',c:'o',m:'對摺後兩邊「完全疊合」的圖形，叫做線對稱圖形；摺線叫做對稱軸。',e:'愛心、蝴蝶、房子，都是線對稱圖形。',p:()=>'🦋'},
+ {k:'幾條對稱軸',g:'每個方向摺摺看',c:'o',m:'問「有幾條對稱軸」，直的、橫的、斜的都摺摺看，能疊合的才算。',e:'長方形2條，正方形4條，平行四邊形0條。',p:()=>'✚'},
+ {k:'正幾邊形',g:'就有幾條',c:'o',m:'「正幾邊形」就有幾條對稱軸。圓形有無數條。',e:'正六邊形有6條。',p:()=>'⬡'},
+ {k:'對稱點',g:'距離一樣',c:'t',m:'「對稱點」到對稱軸的距離一樣：一邊幾格，另一邊也幾格。',e:'點B在左邊2格，對稱點在右邊2格。',p:()=>'●｜●'},
+ {k:'對稱邊',g:'一樣長',c:'t',m:'疊合的邊叫「對稱邊」，一樣長。',e:'左邊的牆8公分，右邊的牆也8公分。',p:()=>'＝'},
+ {k:'對稱角',g:'一樣大',c:'t',m:'疊合的角叫「對稱角」，一樣大。',e:'∠B是65度，∠C也是65度。',p:()=>'∠＝∠'},
+ {k:'周長',g:'對稱邊算兩次',c:'p',m:'線對稱圖形的「周長」：對稱邊一樣長，一邊乘以2。',e:'5×2＋8×2＋8＝34。',p:()=>'×2'},
+ {k:'周長反推',g:'先減再平分',c:'p',m:'知道周長，求兩條一樣長的邊：先減掉知道的，再平分。',e:'(100－66)÷2＝17。',p:()=>'÷2'},
+ {k:'一半的面積',g:'乘以2',c:'p',m:'知道「一半的面積」，整個圖形就是乘以2。',e:'24×2＝48。',p:()=>'×2'},
+ {k:'對摺剪下',g:'打開是對稱的',c:'s',m:'紙「對摺」後剪下，打開時摺線變成對稱軸，兩邊一模一樣。',e:'直角三角形打開，變成等腰三角形。',p:()=>'✂️'},
+ {k:'鏡子',g:'翻過去的另一半',c:'s',m:'「鏡子」裡看到的，是翻過去的另一半，合起來是完整的圖形。',e:'半個愛心＋鏡子＝一個愛心。',p:()=>'🪞'});
+document.head.insertAdjacentHTML('beforeend',`<style>
+.kqf>svg.ar9{width:100%;height:100%;max-height:100%}.les-stage>svg.ar9{width:100%;height:100%}
+@media (max-aspect-ratio:1/1){.les-stage .lprob{font-size:calc(var(--u)*.8)!important;line-height:1.2;padding:.1em .4em}.les-stage .lprob .num{padding:0 .05em!important;margin:0!important}.kqw .kq39 div{display:none}.kqw .kq39 div.cur{display:block;opacity:1}.kqw .kq39{font-size:calc(var(--u)*.95)}.kqw{gap:calc(var(--u)*.15)}}
+</style>`);
+
+/* ===== 2026-12 線對稱 5-7 END ===== */
 init();
 </script>
 <style id="probTop">
